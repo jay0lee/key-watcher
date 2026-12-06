@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://sso.acesso.gov.br/jwk",
+    "spki_sha256": "116f9c057ab8fde26c483a8a9eb4d6cc64aea27047479a9a4954e2b1ec22a54c"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "rsa1",
+  "kty": "RSA",
+  "n": "zoc7Ob8MasweqLKd608948aBBuvpiAaW2caOp4r-AoH0IFU-Wwb3QB8i1AK1fx5bDKS8Dac_tbOcbv-GNzt88gLivxRkU1EPX0Y-M3L5Nl1CuJdxDLLwmmRFwvac4i4odSoYn5N4CfqsUXAKqURLWEfSN_orUWsjo1Alx3nKAwXwFMjL33ZClYyUxlZr1T62-m9oITzPtL6ojt5BFZeKyokdHZ46mylvqEhUqPPa_m52Vrsuj8G8-bKsY2nxiC7Lr--CT7O1epIKEQKfWAvCApc1vIuG8Nj5Hp4kDzGaXicyUC4ZARK8UsNAUr4h6pPi77zqikQocHAFP5eGEgoN4Q"
+}

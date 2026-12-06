@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://oidc.franceconnect.gouv.fr/api/v2/jwks",
+    "spki_sha256": "840d0d7368fa2416b43b9514be103657af9ef4c27fbcfeec5de355fa8d4548dd"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "pkcs11:ES256:hsm",
+  "kty": "EC",
+  "use": "sig",
+  "x": "f9MP5Zhl7E500xcYYAMT19s5UMSoN5MTFnNUNaWb6kM",
+  "y": "ujTaGrH-8YLJ7xB8P8nDte_PoiSDb-jGLCiDvf92SyM"
+}

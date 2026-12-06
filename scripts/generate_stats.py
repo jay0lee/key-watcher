@@ -48,6 +48,7 @@ SECTOR_LABELS: dict[str, str] = {
     "commercial": "Commercial / Cloud / AI",
     "us_gov": "US Government (.gov)",
     "us_mil": "US Military / DoD (.mil)",
+    "intl_gov": "International Gov & Research",
 }
 
 CSV_COLUMNS: list[str] = [
@@ -353,7 +354,7 @@ def compile_statistics(config_path: Path, keys_dir: Path) -> dict[str, Any]:
     total_certs = sum(1 for r in records if r["is_certificate"])
 
     by_sector: dict[str, Any] = {}
-    for sec_key in ("commercial", "us_gov", "us_mil"):
+    for sec_key in ("commercial", "us_gov", "us_mil", "intl_gov"):
         s_recs = sector_records.get(sec_key, [])
         s_fams = collections.Counter(r["key_family"] for r in s_recs)
         s_sizes = collections.Counter(f"{r['key_type_raw']} | {r['key_size']}" for r in s_recs)
@@ -439,6 +440,7 @@ def build_history_entry(stats: dict[str, Any], timestamp: str, stats_sha256: str
     pqm_c, pqm_p = fam("pqm")
 
     return {
+        "schema_version": 1,
         "timestamp": timestamp,
         "endpoints": ov["populated_endpoints"],
         "total_artifacts": ov["total_artifacts"],
@@ -466,6 +468,9 @@ def build_history_entry(stats: dict[str, Any], timestamp: str, stats_sha256: str
         "cert_validity_median_days": vw["all_certificates"]["median_days"],
         "leaf_validity_median_days": vw["leaf_certificates"]["median_days"],
         "ca_validity_median_days": vw["ca_certificates"]["median_days"],
+        "families": {k: v["count"] for k, v in sorted(kf.items())},
+        "type_sizes": {k: v["count"] for k, v in sorted(ts_map.items())},
+        "validity_buckets": {k: v["count"] for k, v in vw["duration_buckets"].items()},
         "stats_sha256": stats_sha256,
     }
 
@@ -603,13 +608,13 @@ def render_summary_markdown(stats: dict[str, Any], history: list[dict[str, Any]]
     lines.extend(
         [
             "",
-            "## Sector Comparison (Commercial vs US Gov vs US Mil)",
+            "## Sector Comparison (Commercial vs US Gov/Mil vs International Gov)",
             "",
             "| Sector | Endpoints | Total Keys/Certs | Certs | Top Key Types & Sizes | Median Cert Validity |",
             "| :--- | ---: | ---: | ---: | :--- | ---: |",
         ]
     )
-    for sec_key in ("commercial", "us_gov", "us_mil"):
+    for sec_key in ("commercial", "us_gov", "us_mil", "intl_gov"):
         sec = stats["by_sector"][sec_key]
         top_sizes = ", ".join(
             f"`{k}` ({v['count']})" for k, v in list(sec["key_type_and_size"].items())[:3]
@@ -679,21 +684,32 @@ def update_statistics(
     ):
         return False
 
+    appended_entry: dict[str, Any] | None = None
     if not history or history[-1].get("stats_sha256") != stats_sha256:
-        entry = build_history_entry(stats, ts, stats_sha256)
-        history.append(entry)
+        appended_entry = build_history_entry(stats, ts, stats_sha256)
+        history.append(appended_entry)
 
     current_path.write_text(canonical_stats_json, encoding="utf-8")
 
-    jsonl_text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in history)
-    history_jsonl_path.write_text(jsonl_text, encoding="utf-8")
+    # Strictly append-only writes to `history.jsonl` and `history.csv` so Git
+    # delta-packs historical logs as single-line EOF additions over years of runs.
+    if appended_entry is not None:
+        json_line = json.dumps(appended_entry, sort_keys=True, ensure_ascii=False) + "\n"
+        with history_jsonl_path.open("a", encoding="utf-8") as jf:
+            jf.write(json_line)
 
-    csv_buf = io.StringIO()
-    writer = csv.DictWriter(csv_buf, fieldnames=CSV_COLUMNS, lineterminator="\n")
-    writer.writeheader()
-    for row in history:
-        writer.writerow({col: row.get(col, "") for col in CSV_COLUMNS})
-    history_csv_path.write_text(csv_buf.getvalue(), encoding="utf-8")
+        write_csv_header = not history_csv_path.is_file() or history_csv_path.stat().st_size == 0
+        with history_csv_path.open("a", encoding="utf-8", newline="") as cf:
+            writer = csv.DictWriter(cf, fieldnames=CSV_COLUMNS, lineterminator="\n")
+            if write_csv_header:
+                writer.writeheader()
+            writer.writerow({col: appended_entry.get(col, "") for col in CSV_COLUMNS})
+    elif not history_csv_path.is_file():
+        with history_csv_path.open("w", encoding="utf-8", newline="") as cf:
+            writer = csv.DictWriter(cf, fieldnames=CSV_COLUMNS, lineterminator="\n")
+            writer.writeheader()
+            for row in history:
+                writer.writerow({col: row.get(col, "") for col in CSV_COLUMNS})
 
     summary_md_path.write_text(render_summary_markdown(stats, history), encoding="utf-8")
     return True

@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://app.asana.com/api/1.0/openid_connect/jwks",
+    "spki_sha256": "5b3b75a1b4a73d0bbc3670c6bbe954639d7129bd2c4e7cb3297d69d26eaf3f34"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "2026-11-04",
+  "kty": "RSA",
+  "n": "AN5twkTl_yUE9ktMKKoE7-ecgicgpXoSkzbY7kcDNvnA2JPy9ZJF8YnYy0LJrajO7nxR3gtjseQSgn51HDB6YUkOSqZJdlhvaDe7FfSr2W3iiwPFCBDzonSx4S4HDhWZTvGyGkyoDhSu4lHZ9w77Q3ZfNg_KLzIRVO5RJJ0WeJ5aQrk5K3_T-Jg57oHZzZGrZJMcxa6PSMoYHec9QWNsW4prfTHfVE_Hjtsv1Y2onbl6MlHNVQkdHuqbLR-2BzKEJgCqJ4JgT9Cxdt0sxoYZc-sT00bToKnI3eWPf7UziKRBHuFL5qNZSFWeM5lItqupA4w5EfWjn2nH3oOQXZ_PyJU",
+  "use": "sig"
+}

@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "3072 bits",
+    "key_type": "rsa",
+    "source_url": "https://ecas.ec.europa.eu/cas/oauth2/keys",
+    "spki_sha256": "e2de7c189e1fdf1438b052eb3e2dc9b27ed6d5385ed73e4f0be439137fb50417"
+  },
+  "e": "AQAB",
+  "kid": "2hYdV_9jRH5sAlsLoOmSnrVo7C0QsHFqWNYpjd2H-TY",
+  "kty": "RSA",
+  "n": "vEEPNX7ct2evvblafw4KMuCjkqMOlB2jHt0UbnIhGvnKB5Ccu9gPsWgcaByAC5bW7pIDuHIkn7d8AmWI-jz6I40pCSRckNRBDME3p_-o9xMTDyWJGh__7zLCvRdiC7ZCTb5ywGXJfffo7kZSCVDPrm5yb5bBiCxoTS9-vUgmI8CB22B-oXBZ1EER2YnGXiYcLjJecVZvbXUPqdttM2tystY8c_O0RwhRJEjeknnB73w-I5rRMTVVzLRDb66gbLcCpmVzRMuvpiBNt5xOiuiCaHuFjXPFQg6uttmQWZz35uNaZaH62hQojCAH6yco1IakQurhWw1cRhjaIOGptU2ldW0fz5P68uQ8Kp9mDhRoRUopP4JL6Rje31Pf7L89S2i8_yDtSmgtsBTC854_scD3Q9JUlPyBClquTicOcLOiE2AgMLuMwtDKu1eZPZDJTZcM6wROifu4FjXpA5YbUywJt5qx0Q1gUonLyypqNJX1tY6nxr9ySNAhyT7pJI30rPJL",
+  "use": "enc"
+}

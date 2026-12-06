@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://oidc.account.gov.uk/.well-known/jwks.json",
+    "spki_sha256": "3b242d3e354befdeaf253bdf425ce25dcf91d6a16026ef6bfdfba000c7453ab3"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "436d8a107bc19f2c7de6791e906fe46d53e0eb8ae7083b628e8793b11b0601d9",
+  "kty": "EC",
+  "use": "sig",
+  "x": "uG4PeG7sCfxt_mmhxXxwcm3wb31d1f18tf6buTjgIZs",
+  "y": "mvZDNAEbBMVUFdt_8lG1BGfCsPii4iE0gLrsFMyuXf8"
+}

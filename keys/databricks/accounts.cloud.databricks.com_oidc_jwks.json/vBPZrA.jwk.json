@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://accounts.cloud.databricks.com/oidc/jwks.json",
+    "spki_sha256": "528dba847a108b970786ac744c445fca3c9e6fecba2924c18daf92577667feb5"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "vBPZrA",
+  "kty": "RSA",
+  "n": "wenBDRpHbR3lGdEubP4bs7yfO82Yyd1NVPXzABd3hrhczvIwDtQ3J4gD-O3L6Ch91NMiPWlqN3-nQ_sV6PkMs5vgZDYJvC8vD_IsdPibYhYPMUJ0VmFKe1kFjacPFub98J0uriN4WFzA_2IwfEuRqdnnzVI97kXHJ9tWGGQKsZPOr7yTCDmGCMuwZgQdRJ1W4FH9Q2aGV_WF19xi8tTYxFlvoEv5yRzm7a_WDYqnPH7l4zvjqt2QirjFy9bKTlp1XebSTaYkosVWEGuWl6DfXz-4BgiaIVymv3KT_EKbQNixqC_XhV5XADh-SknjcFC9GQUZDmeYgDWEohCzrJ0UJQ",
+  "use": "sig"
+}

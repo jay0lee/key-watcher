@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://starlink.com/api/auth/.well-known/openid-configuration/jwks",
+    "spki_sha256": "8f3f67120a85f08726076f020b159b94c96b6ce90cebf789c6aaea10c71a0b3d"
+  },
+  "alg": "RS384",
+  "e": "AQAB",
+  "kty": "RSA",
+  "n": "wjp2bNO4Gtar9ZQWc24WCcVt35YdJ8ipCW43z7MaFPxl2tJNSqG8n9qddGeB8ZYaeh0wYb_kIFaLXx5IAKkBYau9QpE3lqlqG3po9mcnernOfH1o_NCggqEIY9sNEIDU7ktSVTFbLd_z9_4nzUj_SzLetUhy3Ljnvl1GGXcWGKGF_0uDYfRPMSLfnI2y6YgYDWorxFQKmJTZuw70Wx28NzUFGYw3HjaQSPWWIQX9bMOsy7zjnOwadkNn8lYpyqLyOk6MO_wYeQqDFljzMuz3mOjvwp0PXCGWacjrNrSscij-heh3zZ5vg0X8MNecNHAROqd2dUzBm2fiwRPeSRe5ew",
+  "use": "sig"
+}

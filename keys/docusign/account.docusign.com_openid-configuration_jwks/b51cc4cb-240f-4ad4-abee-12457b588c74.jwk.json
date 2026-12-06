@@ -1,0 +1,18 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://account.docusign.com/openid-configuration/jwks",
+    "spki_sha256": "2afebd0d4201e5a9551de2431c98e8865b33849227742217b8496dc8a6a6c213"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "key_ops": [
+    "verify"
+  ],
+  "kid": "b51cc4cb-240f-4ad4-abee-12457b588c74",
+  "kty": "RSA",
+  "n": "4CTAxCl9JqdrxGRgihjPQPFKoNAjt6jB3pYJwQzdnwC49A0tCL5qlIepYxn47AL2Z0eze8ijf3CjYwTTZO_yvnutu1_YxJJDDKYWemIVSkG_TL2ni4ZXgPELlKr-X_9tQ7axhwGI1jzbKxgHkDzKl7QYTScKqJqCp0nTmDYVukR8y1v1V-AwbwuxmaFVrSfzOekn0LI_HeQwJWSRxq7ACeOmIvmjatYzd8i9dh8Ms7yv-RJONXDN0kOJqND8RGqgy2pOAebZEdUU2TZp9GW78azL-sUzYG5U0humkQtv6DhF3C2A0pPLIr1NvabUJaexS-r-9O0UkZVt8HphMAlNdQ",
+  "use": "sig"
+}

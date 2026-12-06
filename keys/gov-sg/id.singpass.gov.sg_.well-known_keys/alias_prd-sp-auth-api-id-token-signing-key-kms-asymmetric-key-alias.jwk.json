@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://id.singpass.gov.sg/.well-known/keys",
+    "spki_sha256": "f279e6826be0e6f8baddd39f8fbcce20bc35e5788a67cd7322406571cfbbe167"
+  },
+  "crv": "P-256",
+  "kid": "alias/prd-sp-auth-api-id-token-signing-key-kms-asymmetric-key-alias",
+  "kty": "EC",
+  "use": "sig",
+  "x": "UvCrDA787u1dqmb6GfqsAxU1apUCjdIZB_HwdaGIYP4",
+  "y": "L0_o7WQJqail_XSl_J1VJFpQBrxZXJNlsTQghQOGihU"
+}

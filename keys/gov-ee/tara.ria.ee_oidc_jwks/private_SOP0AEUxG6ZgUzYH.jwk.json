@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "4096 bits",
+    "key_type": "rsa",
+    "source_url": "https://tara.ria.ee/oidc/jwks",
+    "spki_sha256": "71db590b2e2eb17af079509899812dea60f474ba33d09730918d3949a028e855"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "private:SOP0AEUxG6ZgUzYH",
+  "kty": "RSA",
+  "n": "sqEw1u10YlsRDhTNNm1e9QXB03NSiBw6ySJS_GRecfDfUwO-h0Zep8hJUpQG0vzynit5CQyYnXFQdkIhKnB1rFuE7qMvQMw0a2byxUX-VEyY1aZf4yiSFHZ9OY3oWcV-lboZWnekeVkSeuRd66cT65yPRQ_fSQlLzwm2krdlRiB2LG2yBVmvlBbqZGYem8HJayE2LpGR0j9UCPmiKTUx6nTqkGq2DBdUYWktwNPqo9S9F5fIlh9ALXpnqv5zAvMlFeEPfXAzKtFfn0nhvck0nr82_ZmVmCmzkPSXne6PGdb0RnNQ_t6s5EDK80LNgprCcYeQRNED3zCkp6ZGakUxUn6vQ8jPpeXi7hnp0fbVhnZVkRUwpS4xIIrzwdtYopN5WLK_s-xZ3DPfiy_0h-X--wZfzbdB7f7RAEjjdNbshFJb5OdB_63Md7WSk7FAa8sTTolEercq8Z5mddPR5W2T6eEzuvE67K4uprH9kafsSzxp8quUFrHmUm2qJCGqyvyfQiT4embu7tO9vNCqpoG0xpk57VVcDGOAWPYzXw8QkMblZ__uhRWJbA0DcrfXxarREx0W8ldXypf3N_yeBVume3n46qC9uGQHkx78n0cj86u3wagfxiMvb_wyfGC5ujc7OBs37IJOnVwaEDToafoqdx3R4gaEOMTIJ5Gv1ACjans",
+  "use": "sig"
+}

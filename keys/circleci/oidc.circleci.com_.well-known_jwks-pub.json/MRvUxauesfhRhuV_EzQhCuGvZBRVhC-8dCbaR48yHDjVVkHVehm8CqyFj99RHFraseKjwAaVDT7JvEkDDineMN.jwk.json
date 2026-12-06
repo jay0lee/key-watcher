@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://oidc.circleci.com/.well-known/jwks-pub.json",
+    "spki_sha256": "0132edecc70670c96bbecd21aaf91b5900b32a4515be516a716ba18b4c81316f"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "MRvUxauesfhRhuV_EzQhCuGvZBRVhC-8dCbaR48yHDjVVkHVehm8CqyFj99RHFraseKjwAaVDT7JvEkDDineMN",
+  "kty": "RSA",
+  "n": "rfWznvLNEHjPlqVn5kelfzuC9sbEAYndZzXgdblsoep7_aA1LzEwEV33OQdCEI2hHsoMuygQEjuoPUj_9jFQSwcAvQEgoAd9sNPJ1PUuEKUrVJiJ2s9ywul0FkNTwvuyKdFyY_JpuEi0Pl7y8sQ7bfKcAffOuoor5NJJluKTM_qiSuZHFGqpsJzRrQa-ZRbKo6l2_Jx-dRRd0LQNEmt5O7mEYmWMQk17dCSoVsuRmYBGZtWvq9fC0HgT3A9G8_QlUQmxmBvihOxoed5h8yFSdNCxU3gw60U-stFhOqvYuPuqUzxgFVz8Mba2Z0mqJLgG8mXmNa8zuRaaOHP6uGuupQ"
+}

@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://www.dropbox.com/.well-known/jwks",
+    "spki_sha256": "8bcb510287cd6c7d959c73f078df0715baf2d36defbd08efed38d6f8411a034c"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "h_2Lv5gj7jFiqCy99UIiFCwQ8A9wbvfSXuqxCu15Jr0=",
+  "kty": "RSA",
+  "n": "wshUgefhplEagfegPVB52kZtthyvaj9uLc2yIf1ZPRiC3PlwMFscuXPYmj-CWDjVLNCPMxJmr77AYKxELWAwagFd5akAj-ryyIf0AookhcBbGVWJtWwE7VTy_usyZ9hxECQfATRWH4G0RTj33Fxjk_HaDH7yxiexkCeV8qJOwP7e8qTYZ3XuMLuXYidHGrgcIv0nooT9dWoulDK6Kv6LkVN8lgVaJkMqfQ6iODxeyhRhsbaAxU5i09Pi-RJDU8-gIWRoO_DjV_J588cEfsuA5ukzLICJdS0HlxCh79iGrZefBpQbrp4UcWe24fcQNVDY3winVBxZ_5_njsajTzzmrQ",
+  "use": "sig"
+}

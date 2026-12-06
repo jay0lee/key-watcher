@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://auth.agentconnect.gouv.fr/api/v2/jwks",
+    "spki_sha256": "e5416ff2a69c88d336a12560fc8ba76009529291881461ed6dd24a9a5fc6a2dd"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "pkcs11:ES256:hsm",
+  "kty": "EC",
+  "use": "sig",
+  "x": "uRxO96Oqn0BEJZYua3rkM9ntzLbt_nDbq4hwSgOUomQ",
+  "y": "o9BoK63TMCGmXjOcCZbtOTmw5HdGiy5ZzY4Qo5KG638"
+}

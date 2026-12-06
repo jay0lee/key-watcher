@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://login.nvidia.com/.well-known/jwks.json",
+    "spki_sha256": "5383e65a8598e4e7271d47f98d3e12f0afdc86cdea1166ded4b30337e15022af"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "sign-rs-20250612093400330",
+  "kty": "RSA",
+  "n": "vOxVlWd_JK8oK9_yTAR6Ql78P_HWHPMyPp1i5a0IY0LtxEoNsOKT9NO-xjnvJkw-EilDwycaF6f_ma4j_BQ0HEuC73QIivaSyitvtp8rLze3DL9GBKCnBX1oiadIevOxpONfnM0apozazWu5g7u8khsvLlH8buGoEPlq9GkKP9JCM6zwCdWX0o-ghXAdurU2oEvIZa8l0Vrpc-Sw6AOEyt9aRP7M2ogy4fkU2MFiN2XEyh8AWv9CeCCrSRoahBZc26A5pxpN2UpwVpiSpdNtY0Vy0Il8rIgKuSf9-8GmdysfXF1NoW9dZnzSUJzw3aTDGyI7DkrFuLkqrFxnkcjUFQ",
+  "use": "sig"
+}

@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://okta.okta.com/oauth2/v1/keys",
+    "spki_sha256": "5dbcef1b114d69584b19557f96bbb78d426685b24290cabd1f6eb434d189b392"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "0YQF6lkDuFt3gYaJuNlQl3ov2tYlCkuHHxvYVMbOyFI",
+  "kty": "RSA",
+  "n": "oOR1Fyt_s0r_rdwWBzN6_xXpMjC5OpSMg1XcyM2cM_-__IernYyoo44veJRZtTfUzhNhUoGm6Ff6oxOPD_Y-g20WXa6J1rKmydDb9hJXX2KfZfH5BhDI5my1dKlls4tgbqCglVlMoSQoCfkyZueeK7k4KHVRCV0DczKaRWaoUNHu6cCR0VelC3hyJAqgSzsYHHxhvFxmfBWnYaTX9YpbHwBthWKIoYnAqSOv4Dwb7eaP_2ichHUMr6nuYgtiuZcnOiOOr0jBjru_wQnNYA-b9G654o5DIze_MG8j7SHjJSCdU1APZG8xOz0tmialvFGvDAWCR9YNbARamdga_iVqoQ",
+  "use": "sig"
+}

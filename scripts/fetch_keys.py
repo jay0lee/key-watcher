@@ -25,8 +25,10 @@ import hashlib
 import io
 import json
 import os
+import random
 import re
 import sys
+import time
 import tomllib
 import zipfile
 from pathlib import Path
@@ -35,7 +37,6 @@ from typing import Any
 import certifi
 import requests
 from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -318,9 +319,15 @@ def parse_payload(
     if body_bytes[:4] == b"PK\x03\x04":
         seen_fps: set[str] = set()
         with zipfile.ZipFile(io.BytesIO(body_bytes)) as zf:
-            for member_name in sorted(zf.namelist()):
+            names = sorted(zf.namelist())
+            has_p7b = any(n.lower().endswith((".p7b", ".p7c")) for n in names)
+            for member_name in names:
                 lower_name = member_name.lower()
                 if lower_name.endswith(("/", ".sha256", ".txt", ".md", ".sig", ".crl")):
+                    continue
+                # Skip DISA package-manifest signer chain PEMs (`dod_pke_*chain.pem`) when
+                # `.p7b` bundles are present so ECA/WCF bundles don't duplicate DoD email/root CAs.
+                if has_p7b and "pke" in lower_name and "chain.pem" in lower_name:
                     continue
                 member_bytes = zf.read(member_name)
                 for cert in openssl_lib.load_certificates_from_blob(member_bytes):
@@ -363,6 +370,8 @@ def parse_payload(
                     continue
                 if volatile_jwk_fields:
                     jwk = {k: v for k, v in jwk.items() if k not in volatile_jwk_fields}
+                if isinstance(jwk.get("key_ops"), list) and all(isinstance(x, str) for x in jwk["key_ops"]):
+                    jwk = {**jwk, "key_ops": sorted(jwk["key_ops"])}
                 raw_id = jwk_canonical_id(jwk)
                 x5c_list = jwk.get("x5c")
                 if isinstance(x5c_list, list) and x5c_list and all(isinstance(c, str) for c in x5c_list):
@@ -529,18 +538,10 @@ def materialize_timestamps(
     return template_content.replace(f"# First Seen: {FIRST_SEEN_TOKEN}", replacement, 1)
 
 
-def build_http_session() -> requests.Session:
+def build_http_session(pool_size: int = 32) -> requests.Session:
+    """Create a thread-safe pooled HTTPS session (retries handled explicitly in `fetch_url_bytes`)."""
     session = requests.Session()
-    retry = Retry(
-        total=3,
-        connect=3,
-        read=3,
-        backoff_factor=1.0,
-        status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=frozenset(["GET"]),
-        raise_on_status=False,
-    )
-    adapter = HTTPAdapter(max_retries=retry, pool_connections=20, pool_maxsize=20)
+    adapter = HTTPAdapter(max_retries=0, pool_connections=pool_size, pool_maxsize=pool_size)
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     session.headers.update(
@@ -557,6 +558,54 @@ def build_http_session() -> requests.Session:
     ca_bundle = os.environ.get("SSL_CERT_FILE") or certifi.where()
     session.verify = ca_bundle
     return session
+
+
+def _compute_backoff_seconds(
+    attempt_idx: int,
+    retry_after_header: str | None = None,
+    base_delay: float = 0.6,
+    max_delay: float = 15.0,
+) -> float:
+    """Compute jittered exponential backoff (honoring numeric Retry-After when present)."""
+    if retry_after_header:
+        try:
+            ra = float(retry_after_header.strip())
+            if ra > 0:
+                return min(max_delay, ra)
+        except ValueError:
+            pass
+    exp_delay = min(max_delay, base_delay * (2 ** attempt_idx))
+    jitter = random.uniform(0.05, 0.35 * exp_delay)
+    return min(max_delay, exp_delay + jitter)
+
+
+def fetch_url_bytes(
+    session: requests.Session,
+    url: str,
+    *,
+    timeout: float = 20.0,
+    max_retries: int = 5,
+    extra_headers: dict[str, str] | None = None,
+    sleep_fn: Any = time.sleep,
+) -> bytes:
+    """Fetch `url` with up to `max_retries` retries (6 total attempts) and jittered backoff."""
+    last_error = "Unknown fetch failure"
+    for attempt in range(max_retries + 1):
+        retry_after: str | None = None
+        try:
+            resp = session.get(url, timeout=timeout, headers=extra_headers)
+            if resp.status_code == 200:
+                return resp.content
+            retry_after = resp.headers.get("Retry-After")
+            last_error = f"HTTP {resp.status_code} {resp.reason}"
+        except requests.RequestException as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+
+        if attempt < max_retries:
+            delay = _compute_backoff_seconds(attempt, retry_after_header=retry_after)
+            sleep_fn(delay)
+
+    raise RuntimeError(f"Failed after {max_retries + 1} attempts ({last_error})")
 
 
 def sync_directory(
@@ -622,21 +671,24 @@ def process_endpoint(
     output_root: Path,
     *,
     run_timestamp: str,
-    timeout: float = 25.0,
-    prune: bool = False,
+    session: requests.Session | None = None,
+    timeout: float = 20.0,
+    max_retries: int = 5,
+    prune: bool = True,
+    verify_missing_samples: int = 3,
 ) -> EndpointResult:
-    session = build_http_session()
+    own_session = session is None
+    http = session if session is not None else build_http_session()
     try:
-        resp = session.get(endpoint.url, timeout=timeout)
-        if resp.status_code != 200:
-            return EndpointResult(
-                endpoint=endpoint,
-                ok=False,
-                error=f"HTTP {resp.status_code} {resp.reason}",
-            )
+        content = fetch_url_bytes(
+            http,
+            endpoint.url,
+            timeout=timeout,
+            max_retries=max_retries,
+        )
         parsed_files = parse_payload(
             endpoint.url,
-            resp.content,
+            content,
             volatile_jwk_fields=endpoint.volatile_jwk_fields,
         )
         if not parsed_files:
@@ -645,7 +697,35 @@ def process_endpoint(
                 ok=False,
                 error="Parsed 0 keys/certificates (skipping sync to avoid accidental wipe)",
             )
+
         target_dir = output_root / endpoint.rel_path
+        # When `prune=True` and an existing file on disk is absent from the initial GET,
+        # probe fresh connections (`Connection: close`) and union the returned keys so
+        # staggered load-balanced replicas (e.g. Microsoft Entra ID) never flap, while
+        # genuinely retired keys are cleanly removed from HEAD (and preserved in git log).
+        if prune and verify_missing_samples > 0 and target_dir.is_dir():
+            existing_names = {p.name for p in target_dir.iterdir() if p.is_file()}
+            for _ in range(verify_missing_samples):
+                if not (existing_names - parsed_files.keys()):
+                    break
+                try:
+                    extra_body = fetch_url_bytes(
+                        http,
+                        endpoint.url,
+                        timeout=timeout,
+                        max_retries=2,
+                        extra_headers={"Connection": "close"},
+                    )
+                    extra_parsed = parse_payload(
+                        endpoint.url,
+                        extra_body,
+                        volatile_jwk_fields=endpoint.volatile_jwk_fields,
+                    )
+                    for k, v in extra_parsed.items():
+                        parsed_files.setdefault(k, v)
+                except Exception:
+                    break
+
         added, modified, removed = sync_directory(
             target_dir,
             parsed_files,
@@ -668,7 +748,8 @@ def process_endpoint(
             error=f"{type(exc).__name__}: {exc}",
         )
     finally:
-        session.close()
+        if own_session:
+            http.close()
 
 
 def load_endpoints(config_path: Path) -> list[Endpoint]:
@@ -806,19 +887,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--workers",
         type=int,
-        default=12,
-        help="Concurrent HTTP worker threads (default: 12)",
+        default=16,
+        help="Concurrent HTTP worker threads (default: 16)",
+    )
+    parser.add_argument(
+        "--retries",
+        type=int,
+        default=5,
+        help="Retries per URL on failure with jittered exponential backoff (default: 5)",
     )
     parser.add_argument(
         "--timeout",
         type=float,
-        default=25.0,
-        help="Per-request HTTP timeout in seconds (default: 25)",
+        default=20.0,
+        help="Per-attempt HTTP timeout in seconds (default: 20)",
     )
     parser.add_argument(
-        "--prune",
+        "--keep-retired",
         action="store_true",
-        help="Delete previously archived key files no longer present in the upstream response",
+        help="Keep retired key files in HEAD instead of pruning keys no longer served upstream",
     )
     parser.add_argument(
         "--commit-msg-file",
@@ -838,19 +925,25 @@ def main(argv: list[str] | None = None) -> int:
     endpoints = load_endpoints(args.config)
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
-        results = list(
-            executor.map(
-                lambda ep: process_endpoint(
-                    ep,
-                    args.output_dir,
-                    run_timestamp=run_ts,
-                    timeout=args.timeout,
-                    prune=args.prune,
-                ),
-                endpoints,
+    shared_session = build_http_session(pool_size=max(32, args.workers * 2))
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
+            results = list(
+                executor.map(
+                    lambda ep: process_endpoint(
+                        ep,
+                        args.output_dir,
+                        run_timestamp=run_ts,
+                        session=shared_session,
+                        timeout=args.timeout,
+                        max_retries=args.retries,
+                        prune=not args.keep_retired,
+                    ),
+                    endpoints,
+                )
             )
-        )
+    finally:
+        shared_session.close()
 
     ok_count = 0
     for r in results:

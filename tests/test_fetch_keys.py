@@ -248,11 +248,47 @@ def _make_cert_bytes(
 class FetchKeysTests(unittest.TestCase):
     def test_endpoints_toml_loads_without_collisions(self) -> None:
         endpoints = fetch_keys.load_endpoints(REPO_ROOT / "endpoints.toml")
-        self.assertGreaterEqual(len(endpoints), 65)
+        self.assertGreaterEqual(len(endpoints), 95)
         rel_paths = [ep.rel_path.as_posix().lower() for ep in endpoints]
         self.assertEqual(len(rel_paths), len(set(rel_paths)))
         sectors = {ep.sector for ep in endpoints}
-        self.assertEqual(sectors, {"commercial", "us_gov", "us_mil"})
+        self.assertEqual(sectors, {"commercial", "us_gov", "us_mil", "intl_gov"})
+
+    def test_fetch_url_bytes_retries_5_times_with_backoff(self) -> None:
+        import requests
+
+        sleeps: list[float] = []
+
+        class _FakeResponse:
+            def __init__(self, status_code: int, content: bytes = b"", headers: dict | None = None):
+                self.status_code = status_code
+                self.reason = "Test"
+                self.content = content
+                self.headers = headers or {}
+
+        class _FakeSession:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def get(self, url: str, timeout: float = 20.0, **kwargs):
+                self.calls += 1
+                if self.calls <= 2:
+                    raise requests.ConnectionError("transient network drop")
+                if self.calls <= 5:
+                    return _FakeResponse(503)
+                return _FakeResponse(200, b'{"keys": []}')
+
+        sess = _FakeSession()
+        body = fetch_keys.fetch_url_bytes(
+            sess,  # type: ignore[arg-type]
+            "https://example.com/jwks",
+            max_retries=5,
+            sleep_fn=sleeps.append,
+        )
+        self.assertEqual(body, b'{"keys": []}')
+        self.assertEqual(sess.calls, 6)  # 1 initial + 5 retries
+        self.assertEqual(len(sleeps), 5)
+        self.assertTrue(all(s > 0 for s in sleeps))
 
     def test_vendor_and_url_to_dirname(self) -> None:
         self.assertEqual(fetch_keys.vendor_to_dirname("Google"), "google")
@@ -467,8 +503,10 @@ class FetchKeysTests(unittest.TestCase):
                 "https://example.com/jwks",
                 SAMPLE_MLDSA65_CERT_PEM.encode("ascii"),
             )
-            fetch_keys.sync_directory(ep_dir, t2, run_timestamp="2026-12-06T03:00:00Z")
+            # With `prune=True`, vendor replacing RSA-2048 with ML-DSA-65 drops RSA -> 0 and raises PQM -> 1
+            fetch_keys.sync_directory(ep_dir, t2, run_timestamp="2026-12-06T03:00:00Z", prune=True)
 
+            line1_before = (stats_dir / "history.jsonl").read_text().splitlines()[0]
             changed3 = generate_stats.update_statistics(
                 config_path=cfg,
                 keys_dir=keys_dir,
@@ -479,11 +517,80 @@ class FetchKeysTests(unittest.TestCase):
 
             history_lines = (stats_dir / "history.jsonl").read_text().strip().splitlines()
             self.assertEqual(len(history_lines), 2)
+            # First line is untouched byte-for-byte (append-only)
+            self.assertEqual(history_lines[0], line1_before)
             row1, row2 = json.loads(history_lines[0]), json.loads(history_lines[1])
-            self.assertEqual(row1["pqm_count"], 0)
-            self.assertEqual(row2["pqm_count"], 1)
+            self.assertEqual((row1["rsa_count"], row1["pqm_count"]), (1, 0))
+            self.assertEqual((row2["rsa_count"], row2["pqm_count"]), (0, 1))
+            self.assertIn("pqm (ML-DSA-65) | 1952 bytes (15616 bits, NIST Level 3)", row2["type_sizes"])
             summary_md = (stats_dir / "SUMMARY.md").read_text()
+            self.assertIn("RSA keys: **-1**", summary_md)
             self.assertIn("PQM keys: **+1**", summary_md)
+
+    def test_multi_sample_verification_prevents_load_balancer_flapping(self) -> None:
+        jwks_both = json.dumps(
+            {
+                "keys": [
+                    {"kty": "OKP", "crv": "Ed25519", "kid": "k1", "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"},
+                    {"kty": "OKP", "crv": "Ed25519", "kid": "k2", "x": "P_1c4SX6fCavDcq6FRegWcVvaOKsp_aXHPEN1FcKDIA"},
+                ]
+            }
+        ).encode()
+        jwks_only_k1 = json.dumps(
+            {"keys": [{"kty": "OKP", "crv": "Ed25519", "kid": "k1", "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}]}
+        ).encode()
+
+        class _Resp:
+            def __init__(self, body: bytes):
+                self.status_code = 200
+                self.reason = "OK"
+                self.content = body
+                self.headers: dict[str, str] = {}
+
+        class _StaggeredPoolSession:
+            def __init__(self, payloads: list[bytes]):
+                self.payloads = list(payloads)
+                self.idx = 0
+
+            def get(self, url: str, timeout: float = 20.0, headers: dict | None = None):
+                body = self.payloads[min(self.idx, len(self.payloads) - 1)]
+                self.idx += 1
+                return _Resp(body)
+
+        ep = fetch_keys.Endpoint(vendor="Test", name="Pool", url="https://example.com/jwks")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            # Initial sync writes both k1 and k2
+            res1 = fetch_keys.process_endpoint(
+                ep,
+                out,
+                run_timestamp="2026-12-06T01:00:00Z",
+                session=_StaggeredPoolSession([jwks_both]),  # type: ignore[arg-type]
+                prune=True,
+            )
+            self.assertEqual(res1.files_total, 2)
+
+            # Staggered replica omits k2 on GET #1, returns both on verification GET #2 -> no removal!
+            res2 = fetch_keys.process_endpoint(
+                ep,
+                out,
+                run_timestamp="2026-12-06T02:00:00Z",
+                session=_StaggeredPoolSession([jwks_only_k1, jwks_both]),  # type: ignore[arg-type]
+                prune=True,
+            )
+            self.assertEqual((res2.added, res2.modified, res2.removed), ([], [], []))
+            self.assertEqual(res2.files_total, 2)
+
+            # Genuinely retired key: all verification GETs omit k2 -> k2 cleanly pruned!
+            res3 = fetch_keys.process_endpoint(
+                ep,
+                out,
+                run_timestamp="2026-12-06T03:00:00Z",
+                session=_StaggeredPoolSession([jwks_only_k1, jwks_only_k1, jwks_only_k1, jwks_only_k1]),  # type: ignore[arg-type]
+                prune=True,
+            )
+            self.assertEqual(res3.removed, ["k2.jwk.json"])
+            self.assertEqual(res3.files_total, 1)
 
 
 if __name__ == "__main__":

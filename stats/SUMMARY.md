@@ -4,11 +4,11 @@ Compiled automatically from all tracked public keys, JWKS endpoints, and X.509 c
 
 ## Overview
 
-- **Watched Endpoints**: 69 / 69 across **42 vendors/agencies**
-- **Total Key & Certificate Files**: 398 (**365** unique cryptographic public keys by SPKI SHA-256)
-  - X.509 Certificates (`*.crt.pem`): **166** (41.71%)
-  - Bare JWK Public Keys (`*.jwk.json`): **222** (55.78%)
-  - Bare PEM Public Keys (`*.pub.pem`): **10** (2.51%)
+- **Watched Endpoints**: 96 / 96 across **75 vendors/agencies**
+- **Total Key & Certificate Files**: 463 (**460** unique cryptographic public keys by SPKI SHA-256)
+  - X.509 Certificates (`*.crt.pem`): **170** (36.72%)
+  - Bare JWK Public Keys (`*.jwk.json`): **288** (62.2%)
+  - Bare PEM Public Keys (`*.pub.pem`): **5** (1.08%)
 
 ## Longitudinal Trends Over Time
 
@@ -16,41 +16,41 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Snapshot (UTC) | Total | Certs | RSA | ECC | EdDSA | XDH | PQM | RSA-2048 | RSA-3072 | RSA-4096 | ECC-256 | ECC-384 | Leaf Med. Validity | CA Med. Validity |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `2026-12-06T01:27:47Z` | 397 | 166 | 318 (80.1%) | 74 (18.64%) | 4 (1.01%) | 1 (0.25%) | 0 (0.0%) | 268 | 1 | 44 | 56 | 18 | 369.0d | 2192.0d |
-| `2026-12-06T01:44:24Z` | 398 | 166 | 318 (79.9%) | 75 (18.84%) | 4 (1.01%) | 1 (0.25%) | 0 (0.0%) | 268 | 1 | 44 | 57 | 18 | 369.0d | 2192.0d |
-
-> **Latest Delta (`2026-12-06T01:27:47Z` -> `2026-12-06T01:44:24Z`)**: Total artifacts: **+1**, ECC keys: **+1**, ECC P-256: **+1**
+| `2026-12-06T02:03:21Z` | 463 | 170 | 363 (78.4%) | 87 (18.79%) | 8 (1.73%) | 5 (1.08%) | 0 (0.0%) | 290 | 8 | 60 | 61 | 22 | 730.0d | 2192.0d |
 
 ## Key Algorithm Families
 
 | Algorithm Family | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa` | 318 | 79.9% |
-| `ecc` | 75 | 18.84% |
-| `eddsa` | 4 | 1.01% |
-| `xdh` | 1 | 0.25% |
+| `rsa` | 363 | 78.4% |
+| `ecc` | 87 | 18.79% |
+| `eddsa` | 8 | 1.73% |
+| `xdh` | 5 | 1.08% |
 
 ## Key Types, Bit Sizes & Curves
 
 | Key Type & Size / Curve | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa | 2048 bits` | 268 | 67.34% |
-| `ecc | 256 bits (curve: secp256r1 / P-256)` | 56 | 14.07% |
-| `rsa | 4096 bits` | 44 | 11.06% |
-| `ecc | 384 bits (curve: secp384r1 / P-384)` | 18 | 4.52% |
-| `rsa | 1024 bits` | 5 | 1.26% |
-| `eddsa (Ed25519) | 256 bits` | 4 | 1.01% |
-| `ecc | 256 bits (curve: secp256k1)` | 1 | 0.25% |
-| `rsa | 3072 bits` | 1 | 0.25% |
-| `xdh (X25519) | 256 bits` | 1 | 0.25% |
+| `rsa | 2048 bits` | 290 | 62.63% |
+| `ecc | 256 bits (curve: secp256r1 / P-256)` | 60 | 12.96% |
+| `rsa | 4096 bits` | 60 | 12.96% |
+| `ecc | 384 bits (curve: secp384r1 / P-384)` | 22 | 4.75% |
+| `rsa | 3072 bits` | 8 | 1.73% |
+| `eddsa (Ed25519) | 256 bits` | 6 | 1.3% |
+| `rsa | 1024 bits` | 5 | 1.08% |
+| `ecc | 521 bits (curve: secp521r1 / P-521)` | 4 | 0.86% |
+| `xdh (X25519) | 256 bits` | 3 | 0.65% |
+| `eddsa (Ed448) | 456 bits` | 2 | 0.43% |
+| `xdh (X448) | 448 bits` | 2 | 0.43% |
+| `ecc | 256 bits (curve: secp256k1)` | 1 | 0.22% |
 
 ## X.509 Certificate Validity Windows
 
 | Cohort | Certificates | Min (days) | P25 (days) | Median (days) | Mean (days) | P75 (days) | Max (days) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **All Certificates** | 166 | 181.0 | 1826.0 | **2191.0** | 3172.88 | 3650.0 | 10958.0 |
-| **Leaf / Signing (`Is CA: false`)** | 19 | 199.0 | 365.0 | **369.0** | 988.11 | 730.01 | 3650.0 |
-| **CA Certificates (`Is CA: true`)** | 116 | 181.0 | 2191.0 | **2192.0** | 3978.86 | 6494.0 | 10958.0 |
+| **All Certificates** | 170 | 181.0 | 1278.62 | **2192.0** | 3397.34 | 3652.75 | 32872.0 |
+| **Leaf / Signing (`Is CA: false`)** | 23 | 199.0 | 365.0 | **730.0** | 976.48 | 973.51 | 3650.0 |
+| **CA Certificates (`Is CA: true`)** | 120 | 181.0 | 2191.0 | **2192.0** | 3901.43 | 5000.0 | 10958.0 |
 
 ### Validity Window Buckets
 
@@ -58,29 +58,31 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | :--- | ---: | ---: |
 | <= 30 days | 0 | 0.0% |
 | 31 - 90 days | 0 | 0.0% |
-| 91 - 365 days (<= 1 yr) | 20 | 12.05% |
-| 1 - 3 years | 16 | 9.64% |
-| 3 - 7 years | 76 | 45.78% |
-| 7 - 15 years | 23 | 13.86% |
-| > 15 years | 31 | 18.67% |
+| 91 - 365 days (<= 1 yr) | 21 | 12.35% |
+| 1 - 3 years | 19 | 11.18% |
+| 3 - 7 years | 63 | 37.06% |
+| 7 - 15 years | 36 | 21.18% |
+| > 15 years | 31 | 18.24% |
 
 ### X.509 Signature Algorithms
 
 | Signature Algorithm | Certificates | Share (%) |
 | :--- | ---: | ---: |
-| `sha256WithRSAEncryption` | 86 | 51.81% |
-| `sha384WithRSAEncryption` | 51 | 30.72% |
-| `ecdsa-with-SHA384` | 19 | 11.45% |
-| `sha1WithRSAEncryption` | 8 | 4.82% |
-| `ecdsa-with-SHA256` | 2 | 1.2% |
+| `sha256WithRSAEncryption` | 91 | 53.53% |
+| `sha384WithRSAEncryption` | 48 | 28.24% |
+| `ecdsa-with-SHA384` | 19 | 11.18% |
+| `sha1WithRSAEncryption` | 9 | 5.29% |
+| `ecdsa-with-SHA256` | 2 | 1.18% |
+| `rsassaPss` | 1 | 0.59% |
 
-## Sector Comparison (Commercial vs US Gov vs US Mil)
+## Sector Comparison (Commercial vs US Gov/Mil vs International Gov)
 
 | Sector | Endpoints | Total Keys/Certs | Certs | Top Key Types & Sizes | Median Cert Validity |
 | :--- | ---: | ---: | ---: | :--- | ---: |
-| **Commercial / Cloud / AI** | 54 | 292 | 69 | `rsa | 2048 bits` (203), `ecc | 256 bits (curve: secp256r1 / P-256)` (54), `rsa | 4096 bits` (14) | 1826.0 days |
-| **US Government (.gov)** | 12 | 31 | 22 | `rsa | 2048 bits` (18), `rsa | 4096 bits` (11), `ecc | 256 bits (curve: secp256r1 / P-256)` (1) | 3265.0 days |
-| **US Military / DoD (.mil)** | 3 | 75 | 75 | `rsa | 2048 bits` (47), `rsa | 4096 bits` (19), `ecc | 384 bits (curve: secp384r1 / P-384)` (8) | 2191.0 days |
+| **Commercial / Cloud / AI** | 70 | 318 | 69 | `rsa | 2048 bits` (220), `ecc | 256 bits (curve: secp256r1 / P-256)` (49), `rsa | 4096 bits` (28) | 3650.0 days |
+| **US Government (.gov)** | 11 | 30 | 22 | `rsa | 2048 bits` (17), `rsa | 4096 bits` (11), `ecc | 256 bits (curve: secp256r1 / P-256)` (1) | 3265.0 days |
+| **US Military / DoD (.mil)** | 3 | 72 | 72 | `rsa | 2048 bits` (46), `rsa | 4096 bits` (17), `ecc | 384 bits (curve: secp384r1 / P-384)` (8) | 2191.0 days |
+| **International Gov & Research** | 12 | 43 | 7 | `ecc | 256 bits (curve: secp256r1 / P-256)` (9), `rsa | 2048 bits` (7), `rsa | 3072 bits` (7) | 1096.49 days |
 
 ## Breakdown by Vendor / Agency
 
@@ -90,39 +92,72 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **Amazon** | 2 | 86 | 0 | `rsa | 2048 bits` | — |
 | **Anthropic** | 1 | 2 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
 | **Apple** | 1 | 3 | 0 | `rsa | 2048 bits` | — |
+| **Asana** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
 | **Atlassian** | 1 | 7 | 7 | `rsa | 2048 bits` | 730.0d |
+| **Auth0** | 1 | 2 | 2 | `rsa | 2048 bits` | 5000.0d |
+| **Brazilian Government (GOV.BR)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Buildkite** | 1 | 1 | 1 | `rsa | 2048 bits` | 730.0d |
+| **CERN** | 1 | 1 | 1 | `rsa | 2048 bits` | 3653.0d |
+| **Chainguard** | 1 | 3 | 0 | `rsa | 4096 bits` | — |
+| **CircleCI** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Cisco** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
+| **Cloudflare** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
+| **Coinbase** | 1 | 5 | 0 | `rsa | 4096 bits` | — |
+| **Danish Government (MitID)** | 1 | 3 | 3 | `rsa | 2048 bits`, `rsa | 3072 bits` | 7305.0d |
+| **Databricks** | 1 | 3 | 0 | `rsa | 2048 bits` | — |
 | **Discord** | 1 | 1 | 0 | `rsa | 4096 bits` | — |
+| **Docker** | 1 | 2 | 2 | `rsa | 2048 bits` | 5000.0d |
+| **DocuSign** | 1 | 5 | 0 | `rsa | 2048 bits` | — |
+| **Dropbox** | 1 | 5 | 0 | `rsa | 2048 bits` | — |
 | **Epic Games** | 1 | 2 | 0 | `rsa | 4096 bits`, `rsa | 2048 bits` | — |
+| **Estonian Government (RIA)** | 1 | 2 | 0 | `rsa | 4096 bits` | — |
+| **European Commission** | 1 | 24 | 0 | `rsa | 3072 bits`, `ecc | 521 bits (curve: secp521r1 / P-521)`, `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
+| **French Government (FranceConnect)** | 1 | 2 | 0 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
+| **French Government (ProConnect)** | 1 | 2 | 0 | `rsa | 4096 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
 | **GitHub** | 4 | 9 | 4 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 2190.0d |
 | **GitLab** | 1 | 3 | 0 | `rsa | 2048 bits`, `rsa | 4096 bits` | — |
 | **Globus (DOE / NSF)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
-| **Google** | 12 | 53 | 29 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)`, `ecc | 384 bits (curve: secp384r1 / P-384)` | 8760.0d |
+| **Google** | 7 | 39 | 29 | `rsa | 2048 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)`, `rsa | 4096 bits` | 8760.0d |
 | **HashiCorp** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Hugging Face** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
+| **IBM Cloud** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
 | **ID.me** | 1 | 3 | 3 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 199.0d |
 | **Intuit** | 1 | 2 | 0 | `rsa | 2048 bits`, `rsa | 1024 bits` | — |
 | **Kakao** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
 | **LINE** | 1 | 20 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
 | **LinkedIn** | 1 | 1 | 0 | `rsa | 4096 bits` | — |
 | **Meta** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
-| **Microsoft** | 4 | 21 | 21 | `rsa | 2048 bits` | 1826.0d |
+| **Microsoft** | 1 | 7 | 7 | `rsa | 2048 bits` | 1826.0d |
+| **Mistral AI** | 1 | 2 | 0 | `rsa | 4096 bits` | — |
+| **Mozilla** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
+| **NVIDIA** | 1 | 2 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)`, `rsa | 2048 bits` | — |
+| **New Zealand Government (RealMe)** | 1 | 1 | 1 | `rsa | 2048 bits` | 397.0d |
+| **Norwegian Government (Digdir)** | 2 | 3 | 2 | `rsa | 3072 bits`, `rsa | 2048 bits` | 1096.45d |
+| **ORCID** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
+| **Okta** | 3 | 5 | 2 | `rsa | 2048 bits` | 5000.0d |
+| **OneLogin** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **OpenAI** | 2 | 7 | 2 | `rsa | 2048 bits`, `eddsa (Ed25519) | 256 bits` | 3650.0d |
+| **Oracle** | 1 | 1 | 1 | `rsa | 2048 bits` | 3652.0d |
 | **PayPal** | 1 | 27 | 2 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)`, `xdh (X25519) | 256 bits` | 547.5d |
+| **Red Hat** | 1 | 6 | 6 | `rsa | 2048 bits`, `rsa | 4096 bits` | 3652.0d |
 | **Roblox** | 1 | 1 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
+| **SAP** | 1 | 1 | 1 | `rsa | 2048 bits` | 3653.0d |
 | **Salesforce** | 1 | 3 | 0 | `rsa | 4096 bits` | — |
 | **Shopify** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Sigstore** | 3 | 5 | 2 | `ecc | 384 bits (curve: secp384r1 / P-384)`, `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 3555.87d |
+| **Singapore Government (Singpass)** | 1 | 1 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
 | **Slack** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
+| **SpaceX** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Spotify** | 1 | 3 | 0 | `rsa | 2048 bits` | — |
+| **Tailscale** | 1 | 1 | 0 | `rsa | 4096 bits` | — |
 | **Telegram** | 1 | 4 | 0 | `rsa | 2048 bits`, `eddsa (Ed25519) | 256 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
+| **UK Government (GOV.UK)** | 1 | 3 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)`, `rsa | 4096 bits` | — |
 | **US CMS (Medicare / HealthCare.gov)** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
-| **US Dept. of Defense (DISA)** | 3 | 75 | 75 | `rsa | 2048 bits`, `rsa | 4096 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)` | 2191.0d |
+| **US Dept. of Defense (DISA)** | 3 | 72 | 72 | `rsa | 2048 bits`, `rsa | 4096 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)` | 2191.0d |
 | **US Dept. of Veterans Affairs** | 2 | 3 | 0 | `rsa | 2048 bits` | — |
 | **US Federal PKI (FPKI)** | 3 | 17 | 17 | `rsa | 4096 bits`, `rsa | 2048 bits`, `rsa | 3072 bits` | 3458.04d |
 | **US GSA (Cloud.gov)** | 1 | 2 | 1 | `rsa | 2048 bits` | 365.0d |
-| **US GSA (Login.gov)** | 2 | 2 | 0 | `rsa | 2048 bits` | — |
+| **US GSA (Login.gov)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **US NIH** | 1 | 1 | 1 | `rsa | 2048 bits` | 1825.0d |
 | **Vercel** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
 | **Xero** | 1 | 1 | 1 | `rsa | 2048 bits` | 852.02d |

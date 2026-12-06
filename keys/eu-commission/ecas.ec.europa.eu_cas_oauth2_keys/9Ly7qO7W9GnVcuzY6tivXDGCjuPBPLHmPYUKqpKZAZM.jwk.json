@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://ecas.ec.europa.eu/cas/oauth2/keys",
+    "spki_sha256": "47dbc56f9764ad1427084f4cf81519acbd378292d08c0df25b12a32aefd70c58"
+  },
+  "crv": "P-256",
+  "exp": 1852822623,
+  "kid": "9Ly7qO7W9GnVcuzY6tivXDGCjuPBPLHmPYUKqpKZAZM",
+  "kty": "EC",
+  "use": "enc",
+  "x": "W-O6kFjVUaT8fYZPZGjmvxOvYGOVSgW6og6j56qSRa4",
+  "y": "nZwsrl2PQHJpflERmgrQZ7eiJfPtrqPpTVsGHrZYxpg"
+}

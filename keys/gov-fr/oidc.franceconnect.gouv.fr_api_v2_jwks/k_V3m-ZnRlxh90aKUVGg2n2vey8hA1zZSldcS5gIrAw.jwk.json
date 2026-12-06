@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:53:48Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://oidc.franceconnect.gouv.fr/api/v2/jwks",
+    "spki_sha256": "ad7fa21ae54b836a2d1066ca1eb86f309981f4d0bff40a15f77f5ae460442b48"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "k_V3m-ZnRlxh90aKUVGg2n2vey8hA1zZSldcS5gIrAw",
+  "kty": "RSA",
+  "n": "vXuznXv6M6YOE4rY0xqZUJ8X49vPjmUSlotQsqCNMWKo2KyPshReyCdwtPKKZKUmrNsq43q2Y7I9xutGW0UZIE4tM6GESrXLrMYcEXtZDvE2W8TEcBYW57OhxLLMOKobdyXzdYtNmZOPVoRON8MY23n8hRRFZz1222wXiDR7yWMmK4R5gISAWZvFHzc0Bp_9VoOjDxefChCSi7ozNkNxQxGdfrImI1tq3vXtaEVDE7bhGnbWBN2WxGftTTnN7-R6m3iFnrZuBhwtEkZl3ElLyXs3ryjd2yLIgTkIOdYTy6qC_DIWsnGuGzdZcWHd3k8JH0JGYUnYZgzJ8uz-ebfk_Q",
+  "use": "sig"
+}
