@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T18:39:46Z",
+    "key_size": "4096 bits",
+    "key_type": "rsa",
+    "source_url": "https://issuer.enforce.dev/keys",
+    "spki_sha256": "85c7f2ef70f3971cd780c573bb95e9548744cb2218a36efce86284a26be687f1"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "099b2dcb771a6257070bdf95c7d1c136bbde0d5d545a71363e463d9220193b5b",
+  "kty": "RSA",
+  "n": "9agekhpCW5iRIwsSSgl05albBA4MzW-6YkdULevatMnO-HTMNRRVHt3iTaaSS2jznucu9Wznaj8awH9FTuYI0tZK4OUnNK02ZYOYxKmp81szyJI8KScJ494SkirZXfLFWE1mDw-R1zNI8SsR01RkJ_Ke29UW5yUj8SvJOVXZbdnjNnQcIK9tPDq_OVglHtsLCjAgSRuguwrLkrsvt0Atwg5Vx83ST-tIYd_RpneofDD7XzkXC0XBKPe7Z9U8UI8SlzYBRwyXvcK-fvK2PsNp6wJJtQ9pHC6-WHU4RZzFPHdbVCowqqNRMLMmfKnJd8DeWdafuiefOQgFnLdLjrki4AXwA8LV0_TeIjZQ_8c-VC_74Kj2hzONv6sxJFWlOfOm0XllbNWU3eJdvGmT0ATfOjA0r_Egxtw0Qj2u0lOJD89cYXvEd-9m30z79JwEE7eeZDr48VpFpyDuYO5hCTSD9z31VvFV0_mDdKfbZGNkMQl5nFozV8RClhhMQ6YJOM0VFddmmhrv1roRekWxlpHUW379IvTGvSbtOCsRTFLpFqX-OSejHUoe2qaCcKxZqt84MpfjkXwXFhZla8P3qUKEaNJrIEluA9DKqoqUlYxoruRdUi7AeYoilnsjQllTIhh4IX_F5aUYnG1dKMiINuBBxxEm7Vnss4pHtA34ToWpDfc"
+}
