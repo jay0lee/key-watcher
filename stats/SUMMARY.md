@@ -5,10 +5,10 @@ Compiled automatically from all tracked public keys, JWKS endpoints, and X.509 c
 ## Overview
 
 - **Watched Endpoints**: 69 / 69 across **42 vendors/agencies**
-- **Total Key & Certificate Files**: 397 (**364** unique cryptographic public keys by SPKI SHA-256)
-  - X.509 Certificates (`*.crt.pem`): **166** (41.81%)
-  - Bare JWK Public Keys (`*.jwk.json`): **221** (55.67%)
-  - Bare PEM Public Keys (`*.pub.pem`): **10** (2.52%)
+- **Total Key & Certificate Files**: 398 (**365** unique cryptographic public keys by SPKI SHA-256)
+  - X.509 Certificates (`*.crt.pem`): **166** (41.71%)
+  - Bare JWK Public Keys (`*.jwk.json`): **222** (55.78%)
+  - Bare PEM Public Keys (`*.pub.pem`): **10** (2.51%)
 
 ## Longitudinal Trends Over Time
 
@@ -17,13 +17,16 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | Snapshot (UTC) | Total | Certs | RSA | ECC | EdDSA | XDH | PQM | RSA-2048 | RSA-3072 | RSA-4096 | ECC-256 | ECC-384 | Leaf Med. Validity | CA Med. Validity |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `2026-12-06T01:27:47Z` | 397 | 166 | 318 (80.1%) | 74 (18.64%) | 4 (1.01%) | 1 (0.25%) | 0 (0.0%) | 268 | 1 | 44 | 56 | 18 | 369.0d | 2192.0d |
+| `2026-12-06T01:44:24Z` | 398 | 166 | 318 (79.9%) | 75 (18.84%) | 4 (1.01%) | 1 (0.25%) | 0 (0.0%) | 268 | 1 | 44 | 57 | 18 | 369.0d | 2192.0d |
+
+> **Latest Delta (`2026-12-06T01:27:47Z` -> `2026-12-06T01:44:24Z`)**: Total artifacts: **+1**, ECC keys: **+1**, ECC P-256: **+1**
 
 ## Key Algorithm Families
 
 | Algorithm Family | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa` | 318 | 80.1% |
-| `ecc` | 74 | 18.64% |
+| `rsa` | 318 | 79.9% |
+| `ecc` | 75 | 18.84% |
 | `eddsa` | 4 | 1.01% |
 | `xdh` | 1 | 0.25% |
 
@@ -31,10 +34,10 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Key Type & Size / Curve | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa | 2048 bits` | 268 | 67.51% |
-| `ecc | 256 bits (curve: secp256r1 / P-256)` | 55 | 13.85% |
-| `rsa | 4096 bits` | 44 | 11.08% |
-| `ecc | 384 bits (curve: secp384r1 / P-384)` | 18 | 4.53% |
+| `rsa | 2048 bits` | 268 | 67.34% |
+| `ecc | 256 bits (curve: secp256r1 / P-256)` | 56 | 14.07% |
+| `rsa | 4096 bits` | 44 | 11.06% |
+| `ecc | 384 bits (curve: secp384r1 / P-384)` | 18 | 4.52% |
 | `rsa | 1024 bits` | 5 | 1.26% |
 | `eddsa (Ed25519) | 256 bits` | 4 | 1.01% |
 | `ecc | 256 bits (curve: secp256k1)` | 1 | 0.25% |
@@ -75,7 +78,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Sector | Endpoints | Total Keys/Certs | Certs | Top Key Types & Sizes | Median Cert Validity |
 | :--- | ---: | ---: | ---: | :--- | ---: |
-| **Commercial / Cloud / AI** | 54 | 291 | 69 | `rsa | 2048 bits` (203), `ecc | 256 bits (curve: secp256r1 / P-256)` (53), `rsa | 4096 bits` (14) | 1826.0 days |
+| **Commercial / Cloud / AI** | 54 | 292 | 69 | `rsa | 2048 bits` (203), `ecc | 256 bits (curve: secp256r1 / P-256)` (54), `rsa | 4096 bits` (14) | 1826.0 days |
 | **US Government (.gov)** | 12 | 31 | 22 | `rsa | 2048 bits` (18), `rsa | 4096 bits` (11), `ecc | 256 bits (curve: secp256r1 / P-256)` (1) | 3265.0 days |
 | **US Military / DoD (.mil)** | 3 | 75 | 75 | `rsa | 2048 bits` (47), `rsa | 4096 bits` (19), `ecc | 384 bits (curve: secp384r1 / P-384)` (8) | 2191.0 days |
 
@@ -95,7 +98,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **GitHub** | 4 | 9 | 4 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 2190.0d |
 | **GitLab** | 1 | 3 | 0 | `rsa | 2048 bits`, `rsa | 4096 bits` | — |
 | **Globus (DOE / NSF)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
-| **Google** | 12 | 52 | 29 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)`, `ecc | 384 bits (curve: secp384r1 / P-384)` | 8760.0d |
+| **Google** | 12 | 53 | 29 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)`, `ecc | 384 bits (curve: secp384r1 / P-384)` | 8760.0d |
 | **HashiCorp** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Hugging Face** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **ID.me** | 1 | 3 | 3 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 199.0d |
