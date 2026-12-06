@@ -2,8 +2,9 @@ name: Watch Public Keys & Certificates
 
 on:
   schedule:
-    # Run hourly (minute 17 avoids top-of-hour GitHub Actions queue spikes)
-    - cron: "17 * * * *"
+    # Run hourly at minute 39 — the midpoint of the 43-minute arc between :17
+    # and :00 (22m after :17, 21m before :00) and off all :00/:15/:30/:45 & */5 spikes
+    - cron: "39 * * * *"
   workflow_dispatch:
   push:
     branches:

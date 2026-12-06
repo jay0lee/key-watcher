@@ -4,7 +4,7 @@ Periodically downloads, parses, and archives public signing keys, JSON Web Key S
 
 ## How It Works
 
-1. **Hourly GitHub Action** (`.github/workflows/watch-keys.yml`) runs `scripts/fetch_keys.py` concurrently across 16 pooled HTTPS worker threads (with 5 jittered exponential-backoff retries per URL) against all endpoints configured in [`endpoints.toml`](./endpoints.toml).
+1. **Hourly GitHub Action** (`.github/workflows/watch-keys.yml`, scheduled at `:39` each hour plus on-demand `workflow_dispatch`) runs `scripts/fetch_keys.py` concurrently across 16 pooled HTTPS worker threads (with 5 jittered exponential-backoff retries per URL) against all endpoints configured in [`endpoints.toml`](./endpoints.toml).
 2. **Vendor + Per-URL Hierarchy & One File Per Key/Certificate**:
    - Each watched URL maps deterministically to `keys/<vendor>/<filesystem-safe-url>/` (for example, `keys/google/www.googleapis.com_oauth2_v3_certs/`).
    - Upstream payloads (JWKS, `x5c`-backed JWKS, Google-style `{kid: PEM}` maps, GitHub `public_keys` JSON, Sigstore trust bundles, RFC 9421 `http-message-signatures-directory`, and raw PEM bundles) are split into individual files:
