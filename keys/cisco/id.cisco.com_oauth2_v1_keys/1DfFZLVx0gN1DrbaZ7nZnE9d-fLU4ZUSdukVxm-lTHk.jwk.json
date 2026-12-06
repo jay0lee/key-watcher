@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://id.cisco.com/oauth2/v1/keys",
+    "spki_sha256": "742fd199becfb5aa37831bb7ce7bd9e98a70a7a7c461ff53dfdc50562b91328d"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "1DfFZLVx0gN1DrbaZ7nZnE9d-fLU4ZUSdukVxm-lTHk",
+  "kty": "RSA",
+  "n": "xSCjh6IQhPW6zpUMvq2PNJfluKdIBjyPedkQOQKwMhUxtdSHwgFc34NQpDuTPslQaq04ta22bc6EHDCtD9v7tvDcBFwhcPQOfF12aBZgyPdyGftNavY5xqMArjri9WAPyJCiRKVMJanQ-sinvg7oLjzkqDDveKW1S4IjfpNjSt0s5Zn__2kEqFLMluaA_PGBdx2xG3B8ydRTXPb7HrmCWc4VsAFe3vGh3IfuesRla49SGeSr-Z1XcXmXO5lHYo1ixYEkViiRhqu0x7_xkyNqu8YXdqWxEMRqFT14pmGE7_cwju7ZXyCFdEUJXuReF66o2jGUi6zHWCNnHJ8yMCWfsw",
+  "use": "sig"
+}

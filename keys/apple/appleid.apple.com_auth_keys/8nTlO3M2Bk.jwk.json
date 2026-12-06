@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://appleid.apple.com/auth/keys",
+    "spki_sha256": "584cf9745df9eb12caf2c91237ed18657e4afd63380451c07c399ae5f124544e"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "8nTlO3M2Bk",
+  "kty": "RSA",
+  "n": "xOu-GP0-nzajn7s732MfYCtP11ns6GU65M-1ce-DDduxbukLXHAyhd0EsxJSWgKBgG6BEu3rvrpPNl0hc2Af77OE58jZos5j08QDtdyj4VWZCTSuC0zr9Ory8S4RqaFWVYEUpBVXFXqqXzvtlZlegqs0YOIqbAdia-nQGnFcEtnPW0VDL_k7q8D5tWs5o8YHUlYEOAEm2xJA9OrFufExmXQeWiN8-CzFhzkNIyspZBEwz7gRjihnQpZz8KorZSl2JJK6JGR3JFZ_GGBI95CzPSR7oy1bWwCsIebiF05ISR0_ogNqdU-O1kro6Peuq9XT0tMCAlC3dhFUoH1nxhvacQ",
+  "use": "sig"
+}

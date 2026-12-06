@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://zoom.us/oauth2/oidc/jwks",
+    "spki_sha256": "e5a77da87864ebdb25eac0a71ae9b06b4ecc03f5fd519802068f63e95da79a5c"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "60ae602712ad98972337d0cc53d20c5f",
+  "kty": "RSA",
+  "n": "tOXFwxxrJh8WuMn1yfzdn44Qt-HKbdH8UNVA8HtOG32k1t_YTbzbty9i_QdUrdEZL18yMrnt4IhlCpiZN4of0nrFv3e9wUpkvmlZ7Fqp2X1Oa4qAt-31hXgw3ekMOfcsAVBOQxETdw9reFiPmw0iiIUCaCGZtmk9nPVUA8MLHr9SIoZU4i6Cp2C6aPzAtGj6BjYfHO5Oa-Mh3DyxH8-Dqh0eUgHdUukuAm_u8Wr3ROesxuRfuMJNKvYWGXCr2TfstS8vuV61EFFIM6179rW0-VFTQ4AKsAeNuXXxwgVxA9Jz3yBFZcdf1R7l_cWFl4K4FQSDiNO-ONGNq4kFeueULw",
+  "use": "sig"
+}

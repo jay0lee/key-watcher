@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://cognito-identity.amazonaws.com/.well-known/jwks_uri",
+    "spki_sha256": "6723b9801ba96622ba535942ccdcb5d78791f806f920c034af388efc4777f83a"
+  },
+  "alg": "RS512",
+  "e": "AQAB",
+  "kid": "eu-central-1-8",
+  "kty": "RSA",
+  "n": "AIEJu8p0kOg5WAysHlSBl2bN/7g1WA3gCiV6UKM1VuWQsw1J4U+4IxnLyB7542M09ZWzdqbOY04Uufd85Y18Xrpa0qVGzEQEK8RTehes9RzJ6pB3zoAdVfkNhK3vCHDHBLRmgyNmOLV16nYU/alSfmRuz7ILhIR29Lg5ZRFvMpn5XCPEl6ppNNRi1SDD99E2R1MtDlwbnAepUGC+nrGxOh97fumrowOC07WUy3JXUHzyd6bGJM/wdrppRozaqa5/BYJLkTBmfgoGJF8EDKolb1IXXL5N29OPvA28NdSHYvq5dTH06WdVOEFFHtYhi+HJ5qSc2kyVEhkTB8UJSM9J5Yc=",
+  "use": "sig"
+}

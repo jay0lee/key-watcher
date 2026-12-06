@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://api.va.gov/oauth2/health/v1/keys",
+    "spki_sha256": "cdc1452540ec659526dc27d360c483bf2783584bc164a9b7f5cd55784fc3afc2"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "54csThNtaofCkRX3lzPmrkX8GrJJ3D3tNz-QYgVbUV8",
+  "kty": "RSA",
+  "n": "4yndhe3nNwZTbqFJ2jqfMlx7UKe9-ehbQXRc0VuCy9Ods47LtFBt1ez9Iwi19FyeYmasr1j3NGfRO0Lc1nlJeoGCiYo4JIOiukUkRjblhkJUqNPbk6Aqrg-mwLN1a-IGs-JYUG0TczfcIx5GhPONhMgrN5H_1EFsuv1Jr3vV-L698pM4YGixYb2jCeToZTgMvX7qkg6_YIDH3RPJVgzuZKjOUJYXmW-9Ri70FYm4DmQBGcEGH24MCQ2AT0YCMVN5lQCxvfPAqm8fi46Cpy9_M_iyCYXJ6BIQRPoBuii3R9bL3lcFeXvePis6iFodfjpom4X59IleIxttIDS9-UFu8Q",
+  "use": "sig"
+}

@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://api.anthropic.com/v1/code/.well-known/jwks.json",
+    "spki_sha256": "1f37ff12b7a95b37d5d54e00de69af6d659de1035681f759668d94270f544178"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "yWkcOKsAw8uGTLkobE6N3qJYdYz3yRWQ83CABFH7Ybs",
+  "kty": "EC",
+  "use": "sig",
+  "x": "OS8m93xp2bZPn8IBXKwSbRiFHut8kIcvJbnAtZGrl30",
+  "y": "UcBl_NB5VTYMyMkgBvMiq1B-KqnIi_KTffWo-Ywv5a0"
+}

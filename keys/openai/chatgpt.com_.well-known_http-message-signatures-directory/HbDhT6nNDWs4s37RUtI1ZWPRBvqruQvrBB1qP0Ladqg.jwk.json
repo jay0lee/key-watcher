@@ -1,0 +1,17 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits",
+    "key_type": "eddsa (Ed25519)",
+    "purpose": "ai",
+    "signature_agent": "https://chatgpt.com",
+    "source_url": "https://chatgpt.com/.well-known/http-message-signatures-directory",
+    "spki_sha256": "f84bc2f8f11efad5c4fdcb1f84f4baa55f33984dad405e39f3702f2253e3a2b7"
+  },
+  "crv": "Ed25519",
+  "kid": "HbDhT6nNDWs4s37RUtI1ZWPRBvqruQvrBB1qP0Ladqg",
+  "kty": "OKP",
+  "nbf": 1796342592,
+  "use": "sig",
+  "x": "BKXcoIBE1pu6JO9D_wPr-xSGDqkhjBBG9aAeUISPd3A"
+}

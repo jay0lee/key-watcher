@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://accounts.shopify.com/oauth/discovery/keys",
+    "spki_sha256": "d013a5b0f32ce7c00f33fc12bce81e589ed81d190a9549cf8a27259310f554cd"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "N-ymLP4yMkv2Tv_xcZCMJYmgbCn8PnnV-dAmBGm9Gow",
+  "kty": "RSA",
+  "n": "xG9Z4tqUrenbc8FZ8tF8WYcVF3UEoKJk9j1EV2jG7FkyYTPu7L47xNzYOMGjzaEwjQDDW1rkVQIg9cIjRZYNEFouDGNOzt92wcUmxbZ6fhVakDVuabDE9SpAMVDROmlnXFUk36cyFBBip7-aXnhwGv_1yo8dFTu8tQO998BmDZ1Kun7LFCGAPH7PX1GvnDbFoR-6wow6dKATXXHN-doaMBumm-z86vH7RDoU0EgPumElvvxK9kXJJLCXi8ugDv3T5MW5pSvOchX7zsiKvOcLm-kgi0NwtSvC-yi5Z-dVQ1U6hK2xvU2jfPC1EFY2F521pLGdpTxKf9PTwkL5ojeGuw",
+  "use": "sig"
+}

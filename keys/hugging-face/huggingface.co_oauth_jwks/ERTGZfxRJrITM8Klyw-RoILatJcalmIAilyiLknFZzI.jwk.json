@@ -1,0 +1,13 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://huggingface.co/oauth/jwks",
+    "spki_sha256": "1cf0acd9f901c01d4c025a6edb61e5eb2767e19ce03bc19348855385d105e76f"
+  },
+  "e": "AQAB",
+  "kid": "ERTGZfxRJrITM8Klyw-RoILatJcalmIAilyiLknFZzI",
+  "kty": "RSA",
+  "n": "6di65O8Wx__DPsE-dwGY3pWZiZdQXRLYZo0WrNV-Xn6lqM3murQo_1UOPg6UE1vZAthgvYcUSIaNiOJvLZ8difJ81OQC9E7mmj_-OSvgYBrXRDDDg7l_Xi0MmpYPgXfVDjcWEbNSh8VPDoKoOhoputZg5qSD3IefeiFfjJHYh1sYQrYrZ-GFtIjO1jbFZcaF7vHT4tpJZxS2zUoQAEfzQvAdphsvh_bEmdJhSJEChOEe3BlS5GRVFebE2GhYlTWCU_IPAdUyp5uXzV1WpXhCUIydi8tjvsJlCsCoHGgRyDSE854uH9BtU9M0ZnmU2sSdcXvrh56wYkQzR-u2XsF6ew"
+}

@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://ims-na1.adobelogin.com/ims/keys",
+    "spki_sha256": "3c89247a53387c02eb2094d00ab0fe878f1fc76e0f2769e81c4a2845979ba117"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "ims_na1-key-at-1",
+  "kty": "RSA",
+  "n": "igbWsSGMH-G0RcA4ZkdqiGv5CSgchptzAClaiKNy-iDsT9TcDK7IuIClM_WRWXqvH8ABvER0GItVa2E-LvvH4eg0ctqOlp8cRtulNZUoKvoocigkBkTBaiYCNJZg8gN3JPRf1sgclBbQS6PvsPlEKtv9o4d1pv2YGoQgVMBfllzAnPOFLGmOhWX2tSoBQyQZR8CZRdVtW1i_MqCtNyfrAA8YKyJrMwyaefw5hkK4QJvrHdWGymemQAlr9AKKUgAkfxj9CWVCpvw0ufO7072F0NYVad3Z4tR-QKMbPQoDQ1kD6O5G4QGFNq9AqZdJ_JEjYi9tV62QznqSyZFuMS5jUQ",
+  "use": "sig"
+}

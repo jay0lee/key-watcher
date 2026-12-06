@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://login.fr.cloud.gov/token_keys",
+    "spki_sha256": "0b519ac75d3a1bbdec4f70f6826caeaa8b5ab5e37a353c452dc78f606a02b1ae"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "key-1",
+  "kty": "RSA",
+  "n": "vQJsCDlbZF09Ve7BFmlbFiN5GHHHWxfQX90oyl68pT23FkjUpVZvud_HFxBqFZd0AswByWJaPra5wwP-7BPnG-K9yNioYnHrsgZfnaZ-srSyvX6QDbdvHg3Frp7fqFDtrUYq3AikZ8-YeLA7SEiOTyNzKVN9PdPIIT-XUfXISfBlh8QyW534UniBUVBlzqR0fmSyeuzZMPMwuo7XhGjuuEVJN6Ccem-k3YshL2uY1xVu40QibK3ahll89UQG-CivrnOAd6p-KJu7kM1sRzhjabX-HgCPaVSfgcYuswNAlfjSPKzu--tdMj8mURehFW1L7tAKJcCcX7-IsEXUb3UmOQ",
+  "use": "sig",
+  "value": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQJsCDlbZF09Ve7BFmlb\nFiN5GHHHWxfQX90oyl68pT23FkjUpVZvud/HFxBqFZd0AswByWJaPra5wwP+7BPn\nG+K9yNioYnHrsgZfnaZ+srSyvX6QDbdvHg3Frp7fqFDtrUYq3AikZ8+YeLA7SEiO\nTyNzKVN9PdPIIT+XUfXISfBlh8QyW534UniBUVBlzqR0fmSyeuzZMPMwuo7XhGju\nuEVJN6Ccem+k3YshL2uY1xVu40QibK3ahll89UQG+CivrnOAd6p+KJu7kM1sRzhj\nabX+HgCPaVSfgcYuswNAlfjSPKzu++tdMj8mURehFW1L7tAKJcCcX7+IsEXUb3Um\nOQIDAQAB\n-----END PUBLIC KEY-----"
+}

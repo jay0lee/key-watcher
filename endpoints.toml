@@ -1,0 +1,420 @@
+# Public key, JWKS, and X.509 certificate endpoints watched by key-watcher.
+# Add or remove [[endpoints]] blocks below; scripts/fetch_keys.py derives a
+# deterministic filesystem-safe folder under keys/ for each URL.
+
+# =============================================================================
+# Google / Google Cloud / Firebase / Google Trust Services
+# =============================================================================
+
+[[endpoints]]
+vendor = "Google"
+name = "Google OAuth2 / Sign-In OIDC JWKS (v3)"
+url = "https://www.googleapis.com/oauth2/v3/certs"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google OAuth2 / Sign-In X.509 Certificates (v1)"
+url = "https://www.googleapis.com/oauth2/v1/certs"
+
+[[endpoints]]
+vendor = "Google"
+name = "Firebase Auth ID Token JWKS"
+url = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"
+
+[[endpoints]]
+vendor = "Google"
+name = "Firebase Auth ID Token X.509 Certificates"
+url = "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com"
+
+[[endpoints]]
+vendor = "Google"
+name = "Firebase Auth Session Cookie JWKS"
+url = "https://identitytoolkit.googleapis.com/v1/sessionCookiePublicKeys"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Cloud Identity-Aware Proxy (IAP) JWKS"
+url = "https://www.gstatic.com/iap/verify/public_key-jwk"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Cloud Identity-Aware Proxy (IAP) PEM Public Keys"
+url = "https://www.gstatic.com/iap/verify/public_key"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Workspace Chat App JWKS"
+url = "https://www.googleapis.com/service_accounts/v1/jwk/chat@system.gserviceaccount.com"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Workspace Chat App X.509 Certificates"
+url = "https://www.googleapis.com/service_accounts/v1/metadata/x509/chat@system.gserviceaccount.com"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Cloud Confidential Space Attestation JWKS"
+url = "https://www.googleapis.com/service_accounts/v1/metadata/jwk/signer@confidentialspace-sign.iam.gserviceaccount.com"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Cloud Confidential Space Attestation X.509 Certificates"
+url = "https://www.googleapis.com/service_accounts/v1/metadata/x509/signer@confidentialspace-sign.iam.gserviceaccount.com"
+
+[[endpoints]]
+vendor = "Google"
+name = "Google Trust Services Root CA Bundle"
+url = "https://pki.goog/roots.pem"
+
+# =============================================================================
+# GitHub
+# =============================================================================
+
+[[endpoints]]
+vendor = "GitHub"
+name = "GitHub Actions OIDC Workload Identity JWKS"
+url = "https://token.actions.githubusercontent.com/.well-known/jwks"
+
+[[endpoints]]
+vendor = "GitHub"
+name = "GitHub OAuth / GitHub Apps OIDC JWKS"
+url = "https://github.com/login/oauth/.well-known/jwks"
+
+[[endpoints]]
+vendor = "GitHub"
+name = "GitHub Secret Scanning Webhook Public Keys"
+url = "https://api.github.com/meta/public_keys/secret_scanning"
+
+[[endpoints]]
+vendor = "GitHub"
+name = "GitHub Copilot API Public Keys"
+url = "https://api.github.com/meta/public_keys/copilot_api"
+
+# =============================================================================
+# Microsoft
+# =============================================================================
+
+[[endpoints]]
+vendor = "Microsoft"
+name = "Microsoft Entra ID (Azure AD) Common v2.0 JWKS & Certificates"
+url = "https://login.microsoftonline.com/common/discovery/v2.0/keys"
+
+[[endpoints]]
+vendor = "Microsoft"
+name = "Microsoft Entra ID (Azure AD) Common v1.0 JWKS & Certificates"
+url = "https://login.microsoftonline.com/common/discovery/keys"
+
+[[endpoints]]
+vendor = "Microsoft"
+name = "Microsoft Consumer Accounts v2.0 JWKS & Certificates"
+url = "https://login.microsoftonline.com/consumers/discovery/v2.0/keys"
+
+[[endpoints]]
+vendor = "Microsoft"
+name = "Microsoft Live / Passport OIDC JWKS & Certificates"
+url = "https://nexus.passport.com/public/partner/discovery/key"
+
+# =============================================================================
+# Apple
+# =============================================================================
+
+[[endpoints]]
+vendor = "Apple"
+name = "Sign in with Apple OIDC JWKS"
+url = "https://appleid.apple.com/auth/keys"
+
+# =============================================================================
+# Meta
+# =============================================================================
+
+[[endpoints]]
+vendor = "Meta"
+name = "Facebook Login & Limited Login OIDC JWKS"
+url = "https://www.facebook.com/.well-known/oauth/openid/jwks/"
+
+# =============================================================================
+# OpenAI
+# =============================================================================
+
+[[endpoints]]
+vendor = "OpenAI"
+name = "OpenAI Auth / Sign in with ChatGPT OIDC JWKS"
+url = "https://auth.openai.com/.well-known/jwks.json"
+
+[[endpoints]]
+vendor = "OpenAI"
+name = "ChatGPT Agent / Web Bot Auth HTTP Message Signatures Directory"
+url = "https://chatgpt.com/.well-known/http-message-signatures-directory"
+# ChatGPT's edge worker computes a rolling `exp = now + ttl` per HTTP request on
+# one of its active Ed25519 keys; omit `exp` so commits reflect actual key changes.
+volatile_jwk_fields = ["exp"]
+
+# =============================================================================
+# Anthropic
+# =============================================================================
+
+[[endpoints]]
+vendor = "Anthropic"
+name = "Claude Code Session Identity JWKS"
+url = "https://api.anthropic.com/v1/code/.well-known/jwks.json"
+
+# =============================================================================
+# Amazon / AWS
+# =============================================================================
+
+[[endpoints]]
+vendor = "Amazon"
+name = "AWS Cognito Identity Global OIDC JWKS"
+url = "https://cognito-identity.amazonaws.com/.well-known/jwks_uri"
+
+[[endpoints]]
+vendor = "Amazon"
+name = "Twitch OIDC JWKS"
+url = "https://id.twitch.tv/oauth2/keys"
+
+# =============================================================================
+# Enterprise, Cloud, Social & Developer Identity Vendors
+# =============================================================================
+
+[[endpoints]]
+vendor = "Salesforce"
+name = "Salesforce Identity OIDC JWKS"
+url = "https://login.salesforce.com/id/keys"
+
+[[endpoints]]
+vendor = "LinkedIn"
+name = "Sign in with LinkedIn OIDC JWKS"
+url = "https://www.linkedin.com/oauth/openid/jwks"
+
+[[endpoints]]
+vendor = "Slack"
+name = "Sign in with Slack OIDC JWKS"
+url = "https://slack.com/openid/connect/keys"
+
+[[endpoints]]
+vendor = "Discord"
+name = "Discord OIDC & Social SDK JWKS"
+url = "https://discord.com/api/oauth2/keys"
+
+[[endpoints]]
+vendor = "PayPal"
+name = "PayPal OIDC JWKS & Certificates"
+url = "https://api-m.paypal.com/v1/oauth2/certs"
+
+[[endpoints]]
+vendor = "Yahoo"
+name = "Yahoo Sign-In OIDC JWKS"
+url = "https://api.login.yahoo.com/openid/v1/certs"
+
+[[endpoints]]
+vendor = "Atlassian"
+name = "Atlassian Identity (Jira / Confluence / Bitbucket) JWKS & Certificates"
+url = "https://auth.atlassian.com/.well-known/jwks.json"
+
+[[endpoints]]
+vendor = "GitLab"
+name = "GitLab OIDC & CI/CD Workload Identity JWKS"
+url = "https://gitlab.com/oauth/discovery/keys"
+
+[[endpoints]]
+vendor = "Vercel"
+name = "Vercel OIDC Workload Federation JWKS"
+url = "https://oidc.vercel.com/.well-known/jwks"
+
+[[endpoints]]
+vendor = "Hugging Face"
+name = "Sign in with Hugging Face OIDC JWKS"
+url = "https://huggingface.co/oauth/jwks"
+
+[[endpoints]]
+vendor = "Shopify"
+name = "Shopify / Shop Identity OIDC JWKS"
+url = "https://accounts.shopify.com/oauth/discovery/keys"
+
+[[endpoints]]
+vendor = "Adobe"
+name = "Adobe Identity Management System (IMS) JWKS"
+url = "https://ims-na1.adobelogin.com/ims/keys"
+
+[[endpoints]]
+vendor = "Intuit"
+name = "Intuit (QuickBooks / TurboTax) Identity OIDC JWKS"
+url = "https://oauth.platform.intuit.com/op/v1/jwks"
+
+[[endpoints]]
+vendor = "Cisco"
+name = "Cisco Identity OIDC JWKS"
+url = "https://id.cisco.com/oauth2/v1/keys"
+
+[[endpoints]]
+vendor = "Xero"
+name = "Xero Identity OIDC JWKS & Certificates"
+url = "https://identity.xero.com/.well-known/openid-configuration/jwks"
+
+[[endpoints]]
+vendor = "Zoom"
+name = "Zoom OIDC JWKS"
+url = "https://zoom.us/oauth2/oidc/jwks"
+
+[[endpoints]]
+vendor = "Spotify"
+name = "Spotify OIDC JWKS"
+url = "https://accounts.spotify.com/oidc/certs/v1"
+
+[[endpoints]]
+vendor = "LINE"
+name = "LINE Login OIDC JWKS"
+url = "https://api.line.me/oauth2/v2.1/certs"
+
+[[endpoints]]
+vendor = "Kakao"
+name = "Kakao Login OIDC JWKS"
+url = "https://kauth.kakao.com/.well-known/jwks.json"
+
+[[endpoints]]
+vendor = "Telegram"
+name = "Telegram Login OIDC JWKS"
+url = "https://oauth.telegram.org/.well-known/jwks.json"
+
+[[endpoints]]
+vendor = "Roblox"
+name = "Roblox OIDC JWKS"
+url = "https://apis.roblox.com/oauth/v1/certs"
+
+[[endpoints]]
+vendor = "Epic Games"
+name = "Epic Games Account Services OIDC JWKS"
+url = "https://api.epicgames.dev/epic/oauth/v2/.well-known/jwks.json"
+
+[[endpoints]]
+vendor = "HashiCorp"
+name = "Terraform Cloud / HCP Workload Identity JWKS"
+url = "https://app.terraform.io/.well-known/jwks"
+
+[[endpoints]]
+vendor = "Buildkite"
+name = "Buildkite Agent OIDC JWKS & Certificates"
+url = "https://agent.buildkite.com/.well-known/jwks"
+
+[[endpoints]]
+vendor = "Sigstore"
+name = "Sigstore Fulcio Code-Signing CA Trust Bundle"
+url = "https://fulcio.sigstore.dev/api/v2/trustBundle"
+
+[[endpoints]]
+vendor = "Sigstore"
+name = "Sigstore Dex OIDC JWKS"
+url = "https://oauth2.sigstore.dev/auth/keys"
+
+[[endpoints]]
+vendor = "Sigstore"
+name = "Sigstore Rekor Transparency Log Public Key"
+url = "https://rekor.sigstore.dev/api/v1/log/publicKey"
+
+# =============================================================================
+# US Government (.gov & Federal Credential Providers) & US Military (.mil)
+# =============================================================================
+
+[[endpoints]]
+vendor = "US GSA (Login.gov)"
+vendor_dir = "us-gsa"
+sector = "us_gov"
+name = "Login.gov Production Citizen & Agency OIDC JWKS"
+url = "https://secure.login.gov/api/openid_connect/certs"
+
+[[endpoints]]
+vendor = "US GSA (Login.gov)"
+vendor_dir = "us-gsa"
+sector = "us_gov"
+name = "Login.gov Identity Sandbox OIDC JWKS"
+url = "https://idp.int.identitysandbox.gov/api/openid_connect/certs"
+
+[[endpoints]]
+vendor = "US GSA (Cloud.gov)"
+vendor_dir = "us-gsa"
+sector = "us_gov"
+name = "Cloud.gov FedRAMP Platform UAA OIDC JWKS"
+url = "https://login.fr.cloud.gov/token_keys"
+
+[[endpoints]]
+vendor = "US Dept. of Veterans Affairs"
+vendor_dir = "us-va"
+sector = "us_gov"
+name = "VA.gov Veteran Verification OIDC JWKS"
+url = "https://api.va.gov/oauth2/veteran-verification/v1/keys"
+
+[[endpoints]]
+vendor = "US Dept. of Veterans Affairs"
+vendor_dir = "us-va"
+sector = "us_gov"
+name = "VA.gov Veteran Health / FHIR API OIDC JWKS"
+url = "https://api.va.gov/oauth2/health/v1/keys"
+
+[[endpoints]]
+vendor = "US CMS (Medicare / HealthCare.gov)"
+vendor_dir = "us-cms"
+sector = "us_gov"
+name = "Centers for Medicare & Medicaid Services IDM OIDC JWKS"
+url = "https://idm.cms.gov/oauth2/v1/keys"
+
+[[endpoints]]
+vendor = "US NIH"
+vendor_dir = "us-nih"
+sector = "us_gov"
+name = "National Institutes of Health STS OIDC JWKS"
+url = "https://stsstg.nih.gov/openid/connect/jwks.json"
+
+[[endpoints]]
+vendor = "ID.me"
+sector = "us_gov"
+name = "ID.me Federal Credential Service Provider OIDC JWKS & Certificates"
+url = "https://api.id.me/oidc/.well-known/jwks"
+
+[[endpoints]]
+vendor = "Globus (DOE / NSF)"
+vendor_dir = "globus"
+sector = "us_gov"
+name = "Globus Research & National Labs Federation OIDC JWKS"
+url = "https://auth.globus.org/jwk.json"
+
+[[endpoints]]
+vendor = "US Federal PKI (FPKI)"
+vendor_dir = "us-fpki"
+sector = "us_gov"
+name = "Federal Common Policy CA G2 Root Certificate"
+url = "https://repo.fpki.gov/fcpca/fcpcag2.crt"
+
+[[endpoints]]
+vendor = "US Federal PKI (FPKI)"
+vendor_dir = "us-fpki"
+sector = "us_gov"
+name = "Federal Agency & Bridge CAs Issued by Federal Common Policy CA G2"
+url = "https://repo.fpki.gov/fcpca/caCertsIssuedByfcpcag2.p7c"
+
+[[endpoints]]
+vendor = "US Federal PKI (FPKI)"
+vendor_dir = "us-fpki"
+sector = "us_gov"
+name = "Cross-Certificates Issued to Federal Common Policy CA G2"
+url = "https://repo.fpki.gov/fcpca/caCertsIssuedTofcpcag2.p7c"
+
+[[endpoints]]
+vendor = "US Dept. of Defense (DISA)"
+vendor_dir = "us-dod"
+sector = "us_mil"
+name = "DoD Unclassified PKI Root & Intermediate CAs Bundle"
+url = "https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip"
+
+[[endpoints]]
+vendor = "US Dept. of Defense (DISA)"
+vendor_dir = "us-dod"
+sector = "us_mil"
+name = "DoD External Certification Authority (ECA) PKI Bundle"
+url = "https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_ECA.zip"
+
+[[endpoints]]
+vendor = "US Dept. of Defense (DISA)"
+vendor_dir = "us-dod"
+sector = "us_mil"
+name = "DoD Interoperability / Bridge (WCF) PKI Bundle"
+url = "https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip"

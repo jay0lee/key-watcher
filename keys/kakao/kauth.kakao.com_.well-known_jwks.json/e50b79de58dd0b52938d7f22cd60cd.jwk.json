@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://kauth.kakao.com/.well-known/jwks.json",
+    "spki_sha256": "e50b79de58dd0b52938d7f22cd60cdc39bd252268a545990fc1e476d42d5352d"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "e50b79de58dd0b52938d7f22cd60cd",
+  "kty": "RSA",
+  "n": "sS6IyFogseI5cZYE-Yv6DrVDb3U4gB9CmmQE6Ox2J3ISsn-Qm43f1mhx-YMOXYfoOiwn1yWPCnyH6-_4i1i5A0ooKVBppfVUQaLX6co5cBv7yPEsbufRM9z7A9A4ToPwc3gQGFrVEbBgWTUoyOAwxw-gil1vt5CtwHz4LVXcauyb91C3G4sdhPBeTpWpJ7cTU7GFl-VCBy7V9e8c_BQwyB0lUX_LBgxQrqP1x1PxGia3ZIui77dbOg1pDgDr3t8dfY6VZAU-er7ahHPkKgdqfuxphBqtYwfjvgYs6GcHL6Mk9IvvoVDjXgySYCSJ-0YmhO_wSt8iQNzXErcpRugKgQ",
+  "use": "sig"
+}

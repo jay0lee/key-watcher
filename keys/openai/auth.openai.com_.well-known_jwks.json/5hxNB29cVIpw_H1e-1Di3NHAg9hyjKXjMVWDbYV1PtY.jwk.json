@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://auth.openai.com/.well-known/jwks.json",
+    "spki_sha256": "4edd39529d769573874e456320c37fe401317f3e606ec0c50ab4d741c4248293"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "5hxNB29cVIpw_H1e-1Di3NHAg9hyjKXjMVWDbYV1PtY",
+  "kty": "RSA",
+  "n": "ufhRE0cR7TEMsWFvqZa97AO7C6gHRMG-qPu7UPa_lUTHcwc80EtbdjQy3gw_hzi8xwoWXamyjEtCYEMeTTT1XMGg6Pm_-JANwIJ0pJMDObS41X2OnGF50aBUI4iH84_E_l8iU2FMzIsM_WR18PsKDeTrNFRKD_i4t0nE1l-O-UGW9Pt4C2XgQyUS7NmSL8l6oy4pLajcTkDNvYdDm9ld78m3cjh77huyepxrQKvbXG6cEf6L_CRvS537nGLgovp6Kknt8BoHalyxZ_mjuqx8AaCMxgZxa7Etbk7SQqSfy0_05a4zC4gkSk73DGSBbTfPRz3ac7DNnSNK5HeCIGzHpQ",
+  "use": "sig"
+}

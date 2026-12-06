@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://api-m.paypal.com/v1/oauth2/certs",
+    "spki_sha256": "e8e8375ee90f557957f9ceb3c2388a19dc88fe16ef3e962a78510a6f9a1bedfc"
+  },
+  "alg": "PS256",
+  "e": "AQAB",
+  "kid": "c95D1f4fa19a4fba8fc6967083f47b5A3L2q1t2w",
+  "kty": "RSA",
+  "n": "AJsfGOBfSmCnOoTIjuFEztLeB3irJpjurRj1C3egf2XbJ17eRsQhGId0OfOk7Y5f7eeW0nlnz4FuyqRPHgAhQ0qGxQLh78LlJpf1l50ub4GoelSqxI-dC7BHhgTVAf6UAyQK1iUOR8zKiGCSduzVOLfgNJexo8lcDNineqEMts5IYEnIUWSpqCStoAbJiWwNexGGPKdtqQ9QnFLjEaP1Sy8_y54kE2u7hGc8EhumePp-oRBFLOl4vT-xkOMd0Hmx3KtV0WiCABl4xbrhUcOyRkHqt3BcqUwtJC4aRS6lY6KKLTdjW7hvpINXI4Q1WaYJIQ-KxH_tlHMGcN6PJt6_2Ss",
+  "use": "sig"
+}

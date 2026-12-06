@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://identitytoolkit.googleapis.com/v1/sessionCookiePublicKeys",
+    "spki_sha256": "8743926688dc123aeef1b9435cd9e04b36b34b64289c62f0f8ae5c5436d8c8e6"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "809rQQ",
+  "kty": "RSA",
+  "n": "wwWucgRwHX6DC7lFH63awRrggB-ALiAdC2z0FdAprjqvq-RblRP5FJhHmYw3dOnzaeRUlbXiD1pUYkDcack9VBju2EdG9fPICOyui_RqskuGvytvXgHPac5b98ur20klz3CuaYuAn5VeHvtqnmvfcViMr7D1kNbVoj37lMR5BLwLov5_Ghy5vonc4Nn-04sXgXw_QVqe_VRm0lhW4WZJbs4iY3-aqNqwfOfiH-BEDYaKhEjvSy-XK2NgHiT8G5uItQbedIly1W_PVcYbsBrRsHf8kLG2nC8jlkRV5joX30OS5DKnwPLLB0-anujucLDxsV-NDRe2R4z5XZ97eEp-iw",
+  "use": "sig"
+}

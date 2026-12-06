@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
+    "spki_sha256": "7546cf9f4f6716431d6665835d2eed1fd455bc5f48ce650fd6eee262d8104ed5"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "81805e76fd5fa2fd91c2bb39e4b7ef05469bddce",
+  "kty": "RSA",
+  "n": "7E01XMLvsyIHYrbui_oz8ZiCY8QgqQubYgK7TaRwjGYwLYSHGlFt0E_ZW2DPDC8arGkvGwwQcYpKBqXSc2rCAAV8WiFsBtZRkFSLO1LTnSb0JdUXS19F13-sHccHwuHn4ucIi505L4x3OKgOq4oMEjSrBbsDVPYlcCA3ZIxFn0SJowcAlzMJU3JPchL09N0eZkPe_hry_BFhB9COI6oEeTThL1zARH-E0S4MmrmtRll4bpWdOwlOSTmuJiy26fVOoddsuBhWedPnnfFl1lJu6Qu1GrdJ1wunDeenrCQ59tVN3A6sCVZdeabqfz8C2bP_s5lqH0IvsLItVFYNe0tVZw",
+  "use": "sig"
+}

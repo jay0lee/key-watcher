@@ -1,0 +1,17 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://api-m.paypal.com/v1/oauth2/certs",
+    "spki_sha256": "5c635466e02522fe63a2e2dc8a6865b78ad27c39ac2eb204938e82d885472c68"
+  },
+  "acr": [
+    "client"
+  ],
+  "crv": "P-256",
+  "kid": "4e17cf9dd7c0498985a9b26620e5924c",
+  "kty": "EC",
+  "x": "azr6sgzi2o8G1VtrN01v2uPFZeuNUGDVjqGoNTloyS4",
+  "y": "cd_1iTia46bbBdRrNAT3ZLCKI7PmugYqA-Z5CoHdAHA"
+}

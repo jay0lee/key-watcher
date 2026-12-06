@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://idm.cms.gov/oauth2/v1/keys",
+    "spki_sha256": "2f4c4b3416c9eaa18f7ba81e2433173f5f58c97c94ef53c82a1c3f46ee1918b4"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "p9Qr-4m7eDrtHcAdW54E7k0xnZA5OxV94IwYAcwfbCU",
+  "kty": "RSA",
+  "n": "sS41aTsyLVdUpZ_hW85I9O58HoHZ7d-21iN3z_MFXmLR8USZcUbRB92wLaGiJpjV9dPb1tsOo5vCU7-luOqgETOCx1i7E-8hFtLz357CmMCTWLQ23ZQRP0QthZ31zRyHegWvhre4X3NNOiWNvz4o3OrLZahrCEKoNSjpRmfTld9zePW7krhRtBkfjP1dZRLYykoi3dDuJzaXlmAiy76gmpgxj7nNkIPxQ7ulFOKgaJQTthwcbwz2mHWOMAZB7rLMLqRejsffgchhICikptiYT5PaMtLmj-EIB3z2L2k52Eefa2I1qX_OoJqx5CMWV5N3DOvYasD6meJ3YhSvmYrPVw",
+  "use": "sig"
+}

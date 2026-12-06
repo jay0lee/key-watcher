@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://api.login.yahoo.com/openid/v1/certs",
+    "spki_sha256": "1b945f31c927126b62abebd255502a374db5f35acb19af5cd489d35900c043a7"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "3466d51f7dd0c780565688c183921816c45889ad",
+  "kty": "EC",
+  "use": "sig",
+  "x": "cWZxqH95zGdr8P4XvPd_jgoP5XROlipzYxfC_vWC61I",
+  "y": "rxX9OCD9rIaheKx6LAs4KWR6Rz1-Lj1phRCmdjUDL_I"
+}

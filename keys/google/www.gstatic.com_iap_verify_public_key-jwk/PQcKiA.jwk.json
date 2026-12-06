@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://www.gstatic.com/iap/verify/public_key-jwk",
+    "spki_sha256": "e8329c0bb8a9b6e3ad59535ff3d71fa092fa8d6901091fad7671d9293fd37cd5"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "PQcKiA",
+  "kty": "EC",
+  "use": "sig",
+  "x": "M-5MBU0tqv0VpOjdOp6--ccY14bvMETa9aXRbTh6cnE",
+  "y": "rPisd_EXS2L8ymvIZ99oPFyUjHtNg4VFSeF2Ad-h7Hg"
+}

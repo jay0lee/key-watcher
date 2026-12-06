@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "1024 bits",
+    "key_type": "rsa",
+    "source_url": "https://oauth.platform.intuit.com/op/v1/jwks",
+    "spki_sha256": "18db072d6432e5d6eab2dbe49cf14606ff2eee070a4539666ce51da2c4456a25"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "OPICPRD09182014",
+  "kty": "RSA",
+  "n": "sDsO67Bq7hwviN7-JmpDOwqV-dvyY480IOnc92VtpyyVV7hCyuGZMzHqiyvCyUnIsba6wPmTGviMvMZYSLSvkd-gCu_F1kOQk8714QYVcW_z4Qir81mi_HxZhALls44kidyBxlYn-BcHNNKoXPA10wW0_LIzbeJMbFIdUtQmx58",
+  "use": "sig"
+}

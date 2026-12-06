@@ -1,0 +1,18 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://api.line.me/oauth2/v2.1/certs",
+    "spki_sha256": "f04b827d39e951b22120397916fa70f263a3d298de1034839dbd63eaeb109a27"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "26cf395f48162e4a377339b9520c706729e1fdc3a645b7a9ae77ac2a4875a808",
+  "kty": "EC",
+  "use": "sig",
+  "x": "WNUVJVRIPUQCxRT1Glc9gluNUr202v_O2Lu2Bbr6TnQ",
+  "xvalue": "WNUVJVRIPUQCxRT1Glc9gluNUr202v_O2Lu2Bbr6TnQ",
+  "y": "JWGRxJjRszhP8Jukl7i5FctFG-_7tm0kQfiHDvOTe2o",
+  "yvalue": "JWGRxJjRszhP8Jukl7i5FctFG-_7tm0kQfiHDvOTe2o"
+}

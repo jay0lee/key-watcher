@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://oidc.vercel.com/.well-known/jwks",
+    "spki_sha256": "02b9c535b0b8a62d9b4558c8d017f9ed08c48274d318164f70100cc4b10beec4"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "c0fdbe68-8811-47a0-8cd4-6b7a2ffbc905",
+  "kty": "RSA",
+  "n": "ykCYF2a9BD36fGCK0O4TAYTE-wv2ZvE89BBEUJDgfIx02r6b_pAi9-95fV1I2Vdi56WCtWEGZfkQeH5k136NH5x1ZLSToGP5mvvOWH5Dehi6R9UAygVhfB6qNqTYfcvHDYP5pXmcTBp1qseVH5nIIjR_vGLHiu11f1FLM2DQynrLr6o5IpsgbbVSC51x-ce0tHc3Lo_PXVgSSRh_d_UDbZJIMj8SzvBuon1AeHDrtuwfug4WeCxmFsEAGpaXMjmmxEojNxIgWyEiqa-fezVTuPDmmxv28cJsJEoGDZbZiAuTXu7RlYiJNeC50XjJ5JsgFSh55QfK7NTPIsCe5Lx4kw",
+  "use": "sig"
+}

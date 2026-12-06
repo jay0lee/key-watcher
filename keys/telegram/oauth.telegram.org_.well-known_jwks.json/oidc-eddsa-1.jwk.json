@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits",
+    "key_type": "eddsa (Ed25519)",
+    "source_url": "https://oauth.telegram.org/.well-known/jwks.json",
+    "spki_sha256": "10753c9146a91af85b3e4db6676b624de5c78b08de5127251a70e0b1a35469b5"
+  },
+  "alg": "EdDSA",
+  "crv": "Ed25519",
+  "kid": "oidc-eddsa-1",
+  "kty": "OKP",
+  "use": "sig",
+  "x": "i6BEafXMEe4osXgUTffpKAm6Cn6F2bhqPZoclunTAV4"
+}

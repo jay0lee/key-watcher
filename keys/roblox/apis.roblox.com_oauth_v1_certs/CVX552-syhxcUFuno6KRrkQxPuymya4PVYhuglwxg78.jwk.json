@@ -1,0 +1,16 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits (curve: secp256r1 / P-256)",
+    "key_type": "ecc",
+    "source_url": "https://apis.roblox.com/oauth/v1/certs",
+    "spki_sha256": "db5bb8a83b49b6f4b5586a5e9f28b32e202a838eb9aa0f6d7f075dac8e36bdc6"
+  },
+  "alg": "ES256",
+  "crv": "P-256",
+  "kid": "CVX552-syhxcUFuno6KRrkQxPuymya4PVYhuglwxg78",
+  "kty": "EC",
+  "use": "sig",
+  "x": "v01chCct4VkIDxOJ5FnEekc9NqIz_LK_J7RXH2umxIg",
+  "y": "on_4FdCDwXz8P94hmZcW6XDOgBY_FgkEu3vEH-Idl58"
+}

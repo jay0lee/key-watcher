@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://cognito-identity.amazonaws.com/.well-known/jwks_uri",
+    "spki_sha256": "9466ec72071142f97df65effe732c8ef20ea14f144f4b5c217bc2c58ac11346b"
+  },
+  "alg": "RS512",
+  "e": "AQAB",
+  "kid": "ap-northeast-21",
+  "kty": "RSA",
+  "n": "AIHzdsSdHLX/a2jBt9GjpX1cvnWmeKhKgA3Pa2d5lTWMuQlWqP8yRnMDvH4j8yrzkf3uTSUVtfHYUDwYvXTjQMKyw1DYprrCo6g0aKThVmCvgfGCL2nWSiAcql6qnAUMhvvyTLZkPCLGgJnqUxuwkxYzs+hoXrNx2WKUyNOVIGXEVCxJBXJaWe4ERrk9iiu022UPmZuQwsHvf010eH7tHhw03MZJ9lTVpC+A+rSgGuWUo8Nb3d8OcBf3ObjL4gQ9EeclhXSt7TUnXR0NxHnErGiDAE6FGePRbAFoAJWoSsM4FoqixGr6E0uTsA5IfJ+VnveYCTpqsuxYy/lupZNxwRE=",
+  "use": "sig"
+}

@@ -1,0 +1,13 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "256 bits",
+    "key_type": "xdh (X25519)",
+    "source_url": "https://api-m.paypal.com/v1/oauth2/certs",
+    "spki_sha256": "bd8078b068f08fd569aeb0510ff81b7550cc3690072178a272b02a93db87ff69"
+  },
+  "crv": "X25519",
+  "kid": "753778214125442a472d4b6150645367",
+  "kty": "OKP",
+  "x": "IA0SO6bFK5u0O1ij3b0yXbAMEqJkaSZiDu6qxoEOnHY"
+}

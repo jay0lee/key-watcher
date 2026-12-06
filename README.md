@@ -1,2 +1,117 @@
 # key-watcher
-Watches and logs public key/certs for various (very) public endpoints
+
+Periodically downloads, parses, and archives public signing keys, JSON Web Key Sets (JWKS), and X.509 certificates from major identity, cloud, and AI providers into Git so commit history forms an auditable timeline of key rotations and certificate changes.
+
+## How It Works
+
+1. **Hourly GitHub Action** (`.github/workflows/watch-keys.yml`) runs `scripts/fetch_keys.py` against all URLs configured in [`endpoints.toml`](./endpoints.toml).
+2. **Vendor + Per-URL Hierarchy & One File Per Key/Certificate**:
+   - Each watched URL maps deterministically to `keys/<vendor>/<filesystem-safe-url>/` (for example, `keys/google/www.googleapis.com_oauth2_v3_certs/`).
+   - Upstream payloads (JWKS, `x5c`-backed JWKS, Google-style `{kid: PEM}` maps, GitHub `public_keys` JSON, Sigstore trust bundles, RFC 9421 `http-message-signatures-directory`, and raw PEM bundles) are split into individual files:
+     - `*.crt.pem` — X.509 certificates (including certificates extracted from JWK `x5c` chains)
+     - `*.pub.pem` — PEM SubjectPublicKeyInfo public keys
+     - `*.jwk.json` — Pure JSON Web Keys (canonicalized with sorted keys)
+3. **Parsed Certificate, Public Key & JWK Metadata**:
+   - Every `.crt.pem` file includes human-readable `#` metadata comments above `-----BEGIN CERTIFICATE-----` (parsed in-process via OpenSSL's C `libcrypto` in [`scripts/openssl_lib.py`](./scripts/openssl_lib.py) — zero shell-outs and no strict `cryptography` ASN.1 rejections on legacy government/DoD PKI certificates) so `git diff` immediately shows what changed:
+     - `First Seen` (preserved across hourly runs) and `Last Updated` (recorded when an existing key/cert changes in place)
+     - `Common Name (CN)`, `Subject`, and `Issuer`
+     - `Serial Number` (hex + decimal)
+     - `Not Before`, `Not After` (ISO-8601 UTC), and computed `Validity Window` (days & hours)
+     - `Key Type` (`rsa`, `ecc`, `eddsa`, `xdh`, `pqm` such as `ML-DSA-44`/`65`/`87`, `SLH-DSA`, `ML-KEM`, etc.) and `Key Size` / curve / NIST security level
+     - `Signature Algorithm`, `Is CA`, `Self-Signed`, `Key Usage`, and `Subject Alternative Names`
+     - `Certificate SHA-256` and `SPKI SHA-256` fingerprints (plus JWK attributes when extracted from `x5c`)
+   - Bare `.pub.pem` files carry `# First Seen`, `# Key Type`, `# Key Size`, and `# SPKI SHA-256` comments; `.jwk.json` files include a top-level `"_key_watcher"` block with `first_seen`, `key_type`, `key_size`, and `spki_sha256`.
+4. **Compiled & Longitudinal Ecosystem Statistics ([`stats/SUMMARY.md`](./stats/SUMMARY.md))**:
+   - [`scripts/generate_stats.py`](./scripts/generate_stats.py) compiles distributions across key families (`rsa`, `ecc`, `eddsa`, `xdh`, `pqm`), bit sizes & curves, X.509 certificate validity windows (overall, leaf vs CA, and duration buckets), signature algorithms, and sector comparisons (Commercial/Cloud/AI vs US Gov `.gov` vs US Mil `.mil`).
+   - Writes deterministic current stats to [`stats/current.json`](./stats/current.json) and appends timestamped snapshots to [`stats/history.jsonl`](./stats/history.jsonl) and [`stats/history.csv`](./stats/history.csv) whenever any key/certificate distribution changes, tracking shifts toward newer algorithms or shorter validity windows over time.
+5. **Git-Native Rotation History**:
+   - New keys and certificates are added and any modified keys are updated in place (keeping previously observed keys archived per URL so geo-distributed load-balancer variance never causes flapping commits), making `git log -p -- keys/ stats/` a clean historical ledger of every key/certificate change.
+
+## Watched Vendors & Endpoints
+
+Configured in [`endpoints.toml`](./endpoints.toml):
+
+| Vendor | Endpoint Purpose | URL |
+| :--- | :--- | :--- |
+| **Google** | OAuth2 / Sign-In OIDC JWKS (v3) | `https://www.googleapis.com/oauth2/v3/certs` |
+| **Google** | OAuth2 / Sign-In X.509 Certificates (v1) | `https://www.googleapis.com/oauth2/v1/certs` |
+| **Google** | Firebase Auth ID Token JWKS | `https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com` |
+| **Google** | Firebase Auth ID Token X.509 Certificates | `https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com` |
+| **Google** | Firebase Auth Session Cookie JWKS | `https://identitytoolkit.googleapis.com/v1/sessionCookiePublicKeys` |
+| **Google** | Cloud Identity-Aware Proxy (IAP) JWKS | `https://www.gstatic.com/iap/verify/public_key-jwk` |
+| **Google** | Cloud Identity-Aware Proxy (IAP) PEM Keys | `https://www.gstatic.com/iap/verify/public_key` |
+| **Google** | Workspace Chat App JWKS | `https://www.googleapis.com/service_accounts/v1/jwk/chat@system.gserviceaccount.com` |
+| **Google** | Workspace Chat App X.509 Certificates | `https://www.googleapis.com/service_accounts/v1/metadata/x509/chat@system.gserviceaccount.com` |
+| **Google** | Confidential Space Attestation JWKS | `https://www.googleapis.com/service_accounts/v1/metadata/jwk/signer@confidentialspace-sign.iam.gserviceaccount.com` |
+| **Google** | Confidential Space Attestation X.509 Certs | `https://www.googleapis.com/service_accounts/v1/metadata/x509/signer@confidentialspace-sign.iam.gserviceaccount.com` |
+| **Google** | Google Trust Services Root CA Bundle | `https://pki.goog/roots.pem` |
+| **GitHub** | GitHub Actions OIDC JWKS & Certificates | `https://token.actions.githubusercontent.com/.well-known/jwks` |
+| **GitHub** | GitHub OAuth / Apps OIDC JWKS & Certs | `https://github.com/login/oauth/.well-known/jwks` |
+| **GitHub** | Secret Scanning Webhook Public Keys | `https://api.github.com/meta/public_keys/secret_scanning` |
+| **GitHub** | GitHub Copilot API Public Keys | `https://api.github.com/meta/public_keys/copilot_api` |
+| **Microsoft** | Entra ID (Azure AD) Common v2.0 JWKS & Certs | `https://login.microsoftonline.com/common/discovery/v2.0/keys` |
+| **Microsoft** | Entra ID (Azure AD) Common v1.0 JWKS & Certs | `https://login.microsoftonline.com/common/discovery/keys` |
+| **Microsoft** | Microsoft Consumer Accounts v2.0 JWKS & Certs | `https://login.microsoftonline.com/consumers/discovery/v2.0/keys` |
+| **Microsoft** | Microsoft Live / Passport OIDC JWKS & Certs | `https://nexus.passport.com/public/partner/discovery/key` |
+| **Apple** | Sign in with Apple OIDC JWKS | `https://appleid.apple.com/auth/keys` |
+| **Meta** | Facebook Login & Limited Login OIDC JWKS | `https://www.facebook.com/.well-known/oauth/openid/jwks/` |
+| **OpenAI** | OpenAI Auth / Sign in with ChatGPT JWKS | `https://auth.openai.com/.well-known/jwks.json` |
+| **OpenAI** | ChatGPT Agent HTTP Message Signatures Keys | `https://chatgpt.com/.well-known/http-message-signatures-directory` |
+| **Anthropic** | Claude Code Session Identity JWKS | `https://api.anthropic.com/v1/code/.well-known/jwks.json` |
+| **Amazon** | AWS Cognito Identity Global OIDC JWKS | `https://cognito-identity.amazonaws.com/.well-known/jwks_uri` |
+| **Amazon** | Twitch OIDC JWKS | `https://id.twitch.tv/oauth2/keys` |
+| **Salesforce** | Salesforce Identity OIDC JWKS | `https://login.salesforce.com/id/keys` |
+| **LinkedIn** | Sign in with LinkedIn OIDC JWKS | `https://www.linkedin.com/oauth/openid/jwks` |
+| **Slack** | Sign in with Slack OIDC JWKS | `https://slack.com/openid/connect/keys` |
+| **Discord** | Discord OIDC & Social SDK JWKS | `https://discord.com/api/oauth2/keys` |
+| **PayPal** | PayPal OIDC JWKS & Certificates | `https://api-m.paypal.com/v1/oauth2/certs` |
+| **Yahoo** | Yahoo Sign-In OIDC JWKS | `https://api.login.yahoo.com/openid/v1/certs` |
+| **Atlassian** | Atlassian Identity JWKS & Certificates | `https://auth.atlassian.com/.well-known/jwks.json` |
+| **GitLab** | GitLab OIDC & CI/CD Workload Identity JWKS | `https://gitlab.com/oauth/discovery/keys` |
+| **Vercel** | Vercel OIDC Workload Federation JWKS | `https://oidc.vercel.com/.well-known/jwks` |
+| **Hugging Face** | Sign in with Hugging Face OIDC JWKS | `https://huggingface.co/oauth/jwks` |
+| **Shopify** | Shopify / Shop Identity OIDC JWKS | `https://accounts.shopify.com/oauth/discovery/keys` |
+| **Adobe** | Adobe Identity Management System (IMS) JWKS | `https://ims-na1.adobelogin.com/ims/keys` |
+| **Intuit** | Intuit (QuickBooks / TurboTax) OIDC JWKS | `https://oauth.platform.intuit.com/op/v1/jwks` |
+| **Cisco** | Cisco Identity OIDC JWKS | `https://id.cisco.com/oauth2/v1/keys` |
+| **Xero** | Xero Identity OIDC JWKS & Certificates | `https://identity.xero.com/.well-known/openid-configuration/jwks` |
+| **Zoom** | Zoom OIDC JWKS | `https://zoom.us/oauth2/oidc/jwks` |
+| **Spotify** | Spotify OIDC JWKS | `https://accounts.spotify.com/oidc/certs/v1` |
+| **LINE** | LINE Login OIDC JWKS | `https://api.line.me/oauth2/v2.1/certs` |
+| **Kakao** | Kakao Login OIDC JWKS | `https://kauth.kakao.com/.well-known/jwks.json` |
+| **Telegram** | Telegram Login OIDC JWKS | `https://oauth.telegram.org/.well-known/jwks.json` |
+| **Roblox** | Roblox OIDC JWKS | `https://apis.roblox.com/oauth/v1/certs` |
+| **Epic Games** | Epic Games Account Services OIDC JWKS | `https://api.epicgames.dev/epic/oauth/v2/.well-known/jwks.json` |
+| **HashiCorp** | Terraform Cloud Workload Identity JWKS | `https://app.terraform.io/.well-known/jwks` |
+| **Buildkite** | Buildkite Agent OIDC JWKS & Certificates | `https://agent.buildkite.com/.well-known/jwks` |
+| **Sigstore** | Fulcio Code-Signing CA Trust Bundle | `https://fulcio.sigstore.dev/api/v2/trustBundle` |
+| **Sigstore** | Sigstore Dex OIDC JWKS | `https://oauth2.sigstore.dev/auth/keys` |
+| **Sigstore** | Rekor Transparency Log Public Key | `https://rekor.sigstore.dev/api/v1/log/publicKey` |
+| **US GSA (Login.gov)** | Login.gov Production Citizen & Agency OIDC JWKS | `https://secure.login.gov/api/openid_connect/certs` |
+| **US GSA (Login.gov)** | Login.gov Identity Sandbox OIDC JWKS | `https://idp.int.identitysandbox.gov/api/openid_connect/certs` |
+| **US GSA (Cloud.gov)** | Cloud.gov FedRAMP Platform UAA OIDC JWKS | `https://login.fr.cloud.gov/token_keys` |
+| **US Dept. of Veterans Affairs** | VA.gov Veteran Verification OIDC JWKS | `https://api.va.gov/oauth2/veteran-verification/v1/keys` |
+| **US Dept. of Veterans Affairs** | VA.gov Veteran Health / FHIR API OIDC JWKS | `https://api.va.gov/oauth2/health/v1/keys` |
+| **US CMS** | Medicare / HealthCare.gov IDM OIDC JWKS | `https://idm.cms.gov/oauth2/v1/keys` |
+| **US NIH** | National Institutes of Health STS OIDC JWKS | `https://stsstg.nih.gov/openid/connect/jwks.json` |
+| **ID.me** | Federal Credential Service Provider JWKS & Certs | `https://api.id.me/oidc/.well-known/jwks` |
+| **Globus (DOE / NSF)** | Research & National Labs Federation OIDC JWKS | `https://auth.globus.org/jwk.json` |
+| **US Federal PKI (FPKI)** | Federal Common Policy CA G2 Root Certificate | `https://repo.fpki.gov/fcpca/fcpcag2.crt` |
+| **US Federal PKI (FPKI)** | Agency & Bridge CAs Issued by FCPCA G2 | `https://repo.fpki.gov/fcpca/caCertsIssuedByfcpcag2.p7c` |
+| **US Federal PKI (FPKI)** | Cross-Certificates Issued to FCPCA G2 | `https://repo.fpki.gov/fcpca/caCertsIssuedTofcpcag2.p7c` |
+| **US Dept. of Defense (DISA)** | DoD Unclassified PKI Root & Intermediate CAs | `https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip` |
+| **US Dept. of Defense (DISA)** | DoD External Certification Authority (ECA) Bundle | `https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_ECA.zip` |
+| **US Dept. of Defense (DISA)** | DoD Interoperability / Bridge (WCF) PKI Bundle | `https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip` |
+
+## Running Locally
+
+```bash
+pip install -r requirements.txt
+python3 scripts/fetch_keys.py
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s tests -v
+```

@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://api.va.gov/oauth2/veteran-verification/v1/keys",
+    "spki_sha256": "ba64c002ed9f94e83f0f85ef777fba70d7f4e1c951a85502fb7add075a07c02e"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "QpIwH_prd3RQTy6XCR8FtX10vyaL-lcES4uAKuCB3LY",
+  "kty": "RSA",
+  "n": "ty-Jqi7RpS7I5WHys6_wdUjwU_7d6chQYLzmn3U3etBZwpW1k6ljP3KRgCfJKZu7NVoWsRpKlrwLD6gqjUftFbiY0fEsnFp7OrFV8KVmCAt6fYFM-JZewoAzfV019kGA6tL9vRvLz3dsxZKBNcYd9lAnv80q_2SC5snvnqiOgs2osYKZiJFu7RmKAXmXPzUrBfimaVHkUVlnZP77lQHL3kMX7pSw6_FwILpu6pVLFbaKVZCWu8AkC9mmJojAxZcEJszV4i3-33ztgB6r17tvQPtVgio0PfAR3LBQuC5V8jUOZ4ytk5-BdznBy5bAIRIpQ3HQzN9UCcbetDUJILkf0Q",
+  "use": "sig"
+}

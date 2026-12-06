@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://www.facebook.com/.well-known/oauth/openid/jwks/",
+    "spki_sha256": "5f22021d3ec822a13bd6566e573890e3d317b94ba738cfd20b7903eb16e1dccd"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "7818b1ddd98093a35704a8a132752f262fbdf3bd",
+  "kty": "RSA",
+  "n": "zoUWG4yUaI4obPsFsSCgMZaWu-MZQCZTJNfLuMp-LPGauDndtYOIuvpnBu7-7tSxTU0MZKG6geioXIb0EpyZJpGDrvgMet4Egqz2Les1fmhzNDm4TaJgY7MfEvbMbFUMD1h8-rbFVumoW6s-aAduCZJIYUYwlZpqKm2oJTfRnXxqk5i7PxlILKdYCaJnlRaP8egGzcxr2gqLK10wm42AJs3Jiuy3TaS5A3V_kGrr0389KVjr5qkKhX5ez49QbZF4KkLP9a8djPXj2lsL5HGN9Jsvwnii2O3Qb1gocpNkYzX8sAPO83b71KXi9Zfsxv2C60eoWPHVB20PJuUwgKBjGQ",
+  "use": "sig"
+}

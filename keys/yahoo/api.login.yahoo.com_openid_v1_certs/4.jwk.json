@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "1024 bits",
+    "key_type": "rsa",
+    "source_url": "https://api.login.yahoo.com/openid/v1/certs",
+    "spki_sha256": "8ba34ebe42f36f7c49e54c9316118e36bf1225633126ccc3c5557ce3145a038a"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "4",
+  "kty": "RSA",
+  "n": "APXkXeLRieppySH9dilwRSJjDW1MYOjSfqX8ifdXClRJiy6jsTlYcd2zDL6FPDeH6s2n_paJpnyEzzUTiSK-paC1yxdSAYPTT42tZqj5K5ZqBZgapYbPmbjEgCN80kPE66rGtRBkTehCAfAZ_CWFWX6yPDjpAMRkRWCDROdMoYm3",
+  "use": "sig"
+}

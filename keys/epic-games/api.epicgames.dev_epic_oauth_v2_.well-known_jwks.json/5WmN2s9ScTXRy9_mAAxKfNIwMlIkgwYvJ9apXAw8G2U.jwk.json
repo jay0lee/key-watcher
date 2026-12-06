@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-06T01:27:09Z",
+    "key_size": "4096 bits",
+    "key_type": "rsa",
+    "source_url": "https://api.epicgames.dev/epic/oauth/v2/.well-known/jwks.json",
+    "spki_sha256": "370a28541d4b9586b552b6b140d925c89623246a62ac602eabe154c9351a26a0"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "5WmN2s9ScTXRy9_mAAxKfNIwMlIkgwYvJ9apXAw8G2U",
+  "kty": "RSA",
+  "n": "v_k_hfJo4aJfdUI5_nZUEg8CeebF1FSXj1jQoVEqA8tUsQnKAYHaqBX1XouvjmOL8gcOFBCaSLwbko_7wiaBnV7z9IOwGWBFQyaJ0-rqgT6IN0Piqmuxy2LYEdVjFwMcqPSKHT97eo86ljgAWy9zkr7dFLj1ndelnpQjTc7f8ePpsWzdQYjgfE0RwBYx9KrzcEqivDYPoIbZtgi68gYjCBsKY8cUj7-aGM4glIRckjpTnzQTjcx-rYqI1m87Bh2XNZil-rVmcy-pHqkiPC0oaHxlOMvnbT9FwZUSNqp67SbAm0feTKdl3QtOgMYNSuYikOU3OxzDQRlCgv8uzDsxaatroeuD7kvrjaXIkbNrqj65t18RL5p5i4OvQAMo7OuL3mGcrynehMDnWDIaFGbqTgxa7GIBlPGWAcbyCapckd4HaVzKvGHu0uzHVUmsNFP1Vg2yPj78Are2XoN-7HPivFT_suljU73wRlg6CYyu5jxEMG8O-qez2HHDtwnxey_IAaMPhalzH9RTcvKhwvlCHslGCRflKJvh056KTKdvQMVfivDTRQ-csU65vfYOhYOzXab_hGmA-KzyxIS52zdbknzfBtCf0CPp-8_GgSGD44hgDGwUSYGqQXoyvVE1WI45OsCUAoSzMpAOFfmlRWFfKgpvYVWwlTklbYQlFe-lhJU"
+}
