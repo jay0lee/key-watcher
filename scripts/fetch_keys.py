@@ -21,6 +21,7 @@ import base64
 import concurrent.futures
 import dataclasses
 import datetime as dt
+import email.utils
 import hashlib
 import io
 import json
@@ -47,6 +48,11 @@ import openssl_lib  # noqa: E402
 
 USER_AGENT = "key-watcher/1.0 (+https://github.com/jay0lee/key-watcher)"
 FIRST_SEEN_TOKEN = "__FIRST_SEEN_PLACEHOLDER__"
+DEFAULT_CONNECT_TIMEOUT = 5.0
+
+
+class NonRetryableHTTPError(RuntimeError):
+    """Raised on permanent HTTP client statuses (e.g. 404/410) that should not be retried."""
 
 PEM_BLOCK_RE = re.compile(
     r"-----BEGIN ([A-Z0-9 ]+)-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END \1-----",
@@ -560,44 +566,84 @@ def build_http_session(pool_size: int = 32) -> requests.Session:
     return session
 
 
+def _is_retryable_http_status(status_code: int) -> bool:
+    """Return True for transient rate-limit / timeout / server statuses worth retrying."""
+    return status_code in (408, 425, 429) or 500 <= status_code < 600
+
+
+def _parse_retry_after_seconds(retry_after_header: str) -> float | None:
+    """Parse RFC 9110 `Retry-After` (either delta-seconds or HTTP-date) into positive seconds."""
+    raw = retry_after_header.strip()
+    if not raw:
+        return None
+    try:
+        secs = float(raw)
+        return secs if secs > 0 else None
+    except ValueError:
+        pass
+    try:
+        parsed_dt = email.utils.parsedate_to_datetime(raw)
+        if parsed_dt.tzinfo is None:
+            parsed_dt = parsed_dt.replace(tzinfo=dt.timezone.utc)
+        delta = (parsed_dt - dt.datetime.now(dt.timezone.utc)).total_seconds()
+        return max(0.05, delta)
+    except Exception:
+        return None
+
+
 def _compute_backoff_seconds(
     attempt_idx: int,
     retry_after_header: str | None = None,
     base_delay: float = 0.6,
     max_delay: float = 15.0,
 ) -> float:
-    """Compute jittered exponential backoff (honoring numeric Retry-After when present)."""
+    """Compute jittered exponential backoff (honoring numeric or HTTP-date Retry-After)."""
     if retry_after_header:
-        try:
-            ra = float(retry_after_header.strip())
-            if ra > 0:
-                return min(max_delay, ra)
-        except ValueError:
-            pass
+        ra = _parse_retry_after_seconds(retry_after_header)
+        if ra is not None:
+            return min(max_delay, ra)
     exp_delay = min(max_delay, base_delay * (2 ** attempt_idx))
     jitter = random.uniform(0.05, 0.35 * exp_delay)
     return min(max_delay, exp_delay + jitter)
+
+
+def _normalize_timeout(timeout: float | tuple[float, float]) -> tuple[float, float]:
+    """Split a scalar timeout into `(connect_timeout, read_timeout)` so dead hosts fail fast."""
+    if isinstance(timeout, tuple):
+        return timeout
+    read_timeout = float(timeout)
+    return (min(DEFAULT_CONNECT_TIMEOUT, read_timeout), read_timeout)
 
 
 def fetch_url_bytes(
     session: requests.Session,
     url: str,
     *,
-    timeout: float = 20.0,
+    timeout: float | tuple[float, float] = 20.0,
     max_retries: int = 5,
     extra_headers: dict[str, str] | None = None,
     sleep_fn: Any = time.sleep,
 ) -> bytes:
-    """Fetch `url` with up to `max_retries` retries (6 total attempts) and jittered backoff."""
+    """Fetch `url` with up to `max_retries` retries on transient errors and fast-fail on permanent 4xx."""
+    req_timeout = _normalize_timeout(timeout)
     last_error = "Unknown fetch failure"
     for attempt in range(max_retries + 1):
         retry_after: str | None = None
         try:
-            resp = session.get(url, timeout=timeout, headers=extra_headers)
-            if resp.status_code == 200:
-                return resp.content
-            retry_after = resp.headers.get("Retry-After")
-            last_error = f"HTTP {resp.status_code} {resp.reason}"
+            resp = session.get(url, timeout=req_timeout, headers=extra_headers)
+            try:
+                if resp.status_code == 200:
+                    return resp.content
+                retry_after = resp.headers.get("Retry-After")
+                last_error = f"HTTP {resp.status_code} {resp.reason}"
+                if not _is_retryable_http_status(resp.status_code):
+                    raise NonRetryableHTTPError(f"{last_error} (non-retryable)")
+            finally:
+                close_fn = getattr(resp, "close", None)
+                if callable(close_fn):
+                    close_fn()
+        except NonRetryableHTTPError:
+            raise
         except requests.RequestException as exc:
             last_error = f"{type(exc).__name__}: {exc}"
 
@@ -676,34 +722,58 @@ def process_endpoint(
     max_retries: int = 5,
     prune: bool = True,
     verify_missing_samples: int = 3,
+    sleep_fn: Any = time.sleep,
 ) -> EndpointResult:
     own_session = session is None
     http = session if session is not None else build_http_session()
     try:
-        content = fetch_url_bytes(
-            http,
-            endpoint.url,
-            timeout=timeout,
-            max_retries=max_retries,
-        )
-        parsed_files = parse_payload(
-            endpoint.url,
-            content,
-            volatile_jwk_fields=endpoint.volatile_jwk_fields,
-        )
+        parsed_files: dict[str, str] = {}
+        last_parse_error: str | None = None
+        max_payload_retries = min(2, max_retries)
+
+        for payload_attempt in range(max_payload_retries + 1):
+            content = fetch_url_bytes(
+                http,
+                endpoint.url,
+                timeout=timeout,
+                max_retries=max_retries if payload_attempt == 0 else 1,
+                extra_headers={"Connection": "close"} if payload_attempt > 0 else None,
+                sleep_fn=sleep_fn,
+            )
+            try:
+                parsed_files = parse_payload(
+                    endpoint.url,
+                    content,
+                    volatile_jwk_fields=endpoint.volatile_jwk_fields,
+                )
+            except Exception as parse_exc:
+                parsed_files = {}
+                last_parse_error = f"{type(parse_exc).__name__}: {parse_exc}"
+
+            if parsed_files:
+                break
+            if payload_attempt < max_payload_retries:
+                sleep_fn(_compute_backoff_seconds(payload_attempt))
+
         if not parsed_files:
+            detail = (
+                f" ({last_parse_error})"
+                if last_parse_error
+                else " (skipping sync to avoid accidental wipe)"
+            )
             return EndpointResult(
                 endpoint=endpoint,
                 ok=False,
-                error="Parsed 0 keys/certificates (skipping sync to avoid accidental wipe)",
+                error=f"Parsed 0 keys/certificates{detail}",
             )
 
         target_dir = output_root / endpoint.rel_path
+        effective_prune = prune
         # When `prune=True` and an existing file on disk is absent from the initial GET,
         # probe fresh connections (`Connection: close`) and union the returned keys so
         # staggered load-balanced replicas (e.g. Microsoft Entra ID) never flap, while
         # genuinely retired keys are cleanly removed from HEAD (and preserved in git log).
-        if prune and verify_missing_samples > 0 and target_dir.is_dir():
+        if effective_prune and verify_missing_samples > 0 and target_dir.is_dir():
             existing_names = {p.name for p in target_dir.iterdir() if p.is_file()}
             for _ in range(verify_missing_samples):
                 if not (existing_names - parsed_files.keys()):
@@ -713,24 +783,30 @@ def process_endpoint(
                         http,
                         endpoint.url,
                         timeout=timeout,
-                        max_retries=2,
+                        max_retries=1,
                         extra_headers={"Connection": "close"},
+                        sleep_fn=sleep_fn,
                     )
                     extra_parsed = parse_payload(
                         endpoint.url,
                         extra_body,
                         volatile_jwk_fields=endpoint.volatile_jwk_fields,
                     )
+                    if not extra_parsed:
+                        effective_prune = False
+                        break
                     for k, v in extra_parsed.items():
                         parsed_files.setdefault(k, v)
                 except Exception:
+                    # Do not prune existing keys if verification probes could not complete cleanly.
+                    effective_prune = False
                     break
 
         added, modified, removed = sync_directory(
             target_dir,
             parsed_files,
             run_timestamp=run_timestamp,
-            prune=prune,
+            prune=effective_prune,
         )
         total_on_disk = sum(1 for p in target_dir.iterdir() if p.is_file())
         return EndpointResult(

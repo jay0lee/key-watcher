@@ -290,6 +290,140 @@ class FetchKeysTests(unittest.TestCase):
         self.assertEqual(len(sleeps), 5)
         self.assertTrue(all(s > 0 for s in sleeps))
 
+    def test_non_retryable_4xx_fails_fast_and_closes_response(self) -> None:
+        sleeps: list[float] = []
+        closed_count = 0
+
+        class _Resp404:
+            status_code = 404
+            reason = "Not Found"
+            content = b"missing"
+            headers: dict[str, str] = {}
+
+            def close(self) -> None:
+                nonlocal closed_count
+                closed_count += 1
+
+        class _Session404:
+            def __init__(self) -> None:
+                self.calls = 0
+                self.seen_timeouts: list[object] = []
+
+            def get(self, url: str, timeout: object = None, **kwargs):
+                self.calls += 1
+                self.seen_timeouts.append(timeout)
+                return _Resp404()
+
+        sess = _Session404()
+        with self.assertRaises(fetch_keys.NonRetryableHTTPError):
+            fetch_keys.fetch_url_bytes(
+                sess,  # type: ignore[arg-type]
+                "https://example.com/gone",
+                timeout=20.0,
+                max_retries=5,
+                sleep_fn=sleeps.append,
+            )
+        self.assertEqual(sess.calls, 1)
+        self.assertEqual(sleeps, [])
+        self.assertEqual(closed_count, 1)
+        self.assertEqual(sess.seen_timeouts, [(5.0, 20.0)])
+
+    def test_retry_after_http_date_and_transient_200_interstitial_recovery(self) -> None:
+        import datetime as dt
+        import email.utils
+        import requests
+
+        future_dt = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=3)
+        ra_secs = fetch_keys._parse_retry_after_seconds(email.utils.format_datetime(future_dt, usegmt=True))
+        self.assertIsNotNone(ra_secs)
+        assert ra_secs is not None
+        self.assertGreater(ra_secs, 0.0)
+        self.assertLessEqual(ra_secs, 5.0)
+
+        valid_jwks = json.dumps(
+            {"keys": [{"kty": "OKP", "crv": "Ed25519", "kid": "k1", "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}]}
+        ).encode()
+
+        class _Resp:
+            def __init__(self, body: bytes):
+                self.status_code = 200
+                self.reason = "OK"
+                self.content = body
+                self.headers: dict[str, str] = {}
+
+        class _InterstitialThenValidSession:
+            def __init__(self) -> None:
+                self.calls = 0
+                self.headers_seen: list[dict | None] = []
+
+            def get(self, url: str, timeout: object = None, headers: dict | None = None):
+                self.calls += 1
+                self.headers_seen.append(headers)
+                if self.calls == 1:
+                    return _Resp(b"<html><body>CDN temporary edge error</body></html>")
+                return _Resp(valid_jwks)
+
+        ep = fetch_keys.Endpoint(vendor="Test", name="CDN", url="https://example.com/jwks")
+        sess = _InterstitialThenValidSession()
+        sleeps: list[float] = []
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            res = fetch_keys.process_endpoint(
+                ep,
+                out,
+                run_timestamp="2026-12-06T01:00:00Z",
+                session=sess,  # type: ignore[arg-type]
+                sleep_fn=sleeps.append,
+            )
+            self.assertTrue(res.ok)
+            self.assertEqual(sess.calls, 2)
+            self.assertEqual(sess.headers_seen[1], {"Connection": "close"})
+            self.assertEqual(res.added, ["k1.jwk.json"])
+
+            # Now simulate k1 + k2 on disk, followed by a run where GET #1 omits k2 and probe #2 fails network
+            jwks_both = json.dumps(
+                {
+                    "keys": [
+                        {"kty": "OKP", "crv": "Ed25519", "kid": "k1", "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"},
+                        {"kty": "OKP", "crv": "Ed25519", "kid": "k2", "x": "P_1c4SX6fCavDcq6FRegWcVvaOKsp_aXHPEN1FcKDIA"},
+                    ]
+                }
+            ).encode()
+
+            class _FlakyProbeSession:
+                def __init__(self, initial: bytes, fail_probe: bool = False):
+                    self.initial = initial
+                    self.fail_probe = fail_probe
+                    self.calls = 0
+
+                def get(self, url: str, timeout: object = None, headers: dict | None = None):
+                    self.calls += 1
+                    if self.calls == 1:
+                        return _Resp(self.initial)
+                    if self.fail_probe:
+                        raise requests.ConnectionError("probe dropped")
+                    return _Resp(self.initial)
+
+            fetch_keys.process_endpoint(
+                ep,
+                out,
+                run_timestamp="2026-12-06T01:30:00Z",
+                session=_FlakyProbeSession(jwks_both),  # type: ignore[arg-type]
+                prune=True,
+                sleep_fn=sleeps.append,
+            )
+            res_flaky = fetch_keys.process_endpoint(
+                ep,
+                out,
+                run_timestamp="2026-12-06T02:00:00Z",
+                session=_FlakyProbeSession(valid_jwks, fail_probe=True),  # type: ignore[arg-type]
+                prune=True,
+                sleep_fn=sleeps.append,
+            )
+            self.assertTrue(res_flaky.ok)
+            self.assertEqual(res_flaky.removed, [])
+            self.assertEqual(res_flaky.files_total, 2)
+
     def test_vendor_and_url_to_dirname(self) -> None:
         self.assertEqual(fetch_keys.vendor_to_dirname("Google"), "google")
         self.assertEqual(fetch_keys.vendor_to_dirname("Hugging Face"), "hugging-face")
