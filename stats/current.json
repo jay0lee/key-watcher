@@ -17,33 +17,33 @@
       "key_families": {
         "ecc": {
           "count": 60,
-          "pct": 18.87
+          "pct": 18.93
         },
         "eddsa": {
           "count": 4,
           "pct": 1.26
         },
         "rsa": {
-          "count": 253,
-          "pct": 79.56
+          "count": 252,
+          "pct": 79.5
         },
         "xdh": {
           "count": 1,
-          "pct": 0.31
+          "pct": 0.32
         }
       },
       "key_type_and_size": {
         "ecc | 256 bits (curve: secp256k1)": {
           "count": 1,
-          "pct": 0.31
+          "pct": 0.32
         },
         "ecc | 256 bits (curve: secp256r1 / P-256)": {
           "count": 49,
-          "pct": 15.41
+          "pct": 15.46
         },
         "ecc | 384 bits (curve: secp384r1 / P-384)": {
           "count": 10,
-          "pct": 3.14
+          "pct": 3.15
         },
         "eddsa (Ed25519) | 256 bits": {
           "count": 4,
@@ -51,23 +51,23 @@
         },
         "rsa | 1024 bits": {
           "count": 5,
-          "pct": 1.57
+          "pct": 1.58
         },
         "rsa | 2048 bits": {
           "count": 220,
-          "pct": 69.18
+          "pct": 69.4
         },
         "rsa | 4096 bits": {
-          "count": 28,
-          "pct": 8.81
+          "count": 27,
+          "pct": 8.52
         },
         "xdh (X25519) | 256 bits": {
           "count": 1,
-          "pct": 0.31
+          "pct": 0.32
         }
       },
       "label": "Commercial / Cloud / AI",
-      "total_artifacts": 318
+      "total_artifacts": 317
     },
     "intl_gov": {
       "certificate_validity_days": {
@@ -362,13 +362,13 @@
       "certificates": 0,
       "endpoints": 1,
       "key_families": {
-        "rsa": 3
+        "rsa": 2
       },
       "median_cert_validity_days": null,
       "top_key_sizes": [
         "rsa | 4096 bits"
       ],
-      "total_artifacts": 3
+      "total_artifacts": 2
     },
     "CircleCI": {
       "certificates": 0,
@@ -1333,7 +1333,7 @@
   "jwk_algorithms": {
     "ES256": {
       "count": 36,
-      "pct": 14.81
+      "pct": 14.88
     },
     "ES256K": {
       "count": 1,
@@ -1345,11 +1345,11 @@
     },
     "PS256": {
       "count": 7,
-      "pct": 2.88
+      "pct": 2.89
     },
     "RS256": {
-      "count": 111,
-      "pct": 45.68
+      "count": 110,
+      "pct": 45.45
     },
     "RS384": {
       "count": 1,
@@ -1357,21 +1357,21 @@
     },
     "RS512": {
       "count": 86,
-      "pct": 35.39
+      "pct": 35.54
     }
   },
   "key_families": {
     "ecc": {
       "count": 87,
-      "pct": 18.79
+      "pct": 18.83
     },
     "eddsa": {
       "count": 8,
       "pct": 1.73
     },
     "rsa": {
-      "count": 363,
-      "pct": 78.4
+      "count": 362,
+      "pct": 78.35
     },
     "xdh": {
       "count": 5,
@@ -1385,15 +1385,15 @@
     },
     "ecc | 256 bits (curve: secp256r1 / P-256)": {
       "count": 60,
-      "pct": 12.96
+      "pct": 12.99
     },
     "ecc | 384 bits (curve: secp384r1 / P-384)": {
       "count": 22,
-      "pct": 4.75
+      "pct": 4.76
     },
     "ecc | 521 bits (curve: secp521r1 / P-521)": {
       "count": 4,
-      "pct": 0.86
+      "pct": 0.87
     },
     "eddsa (Ed25519) | 256 bits": {
       "count": 6,
@@ -1409,15 +1409,15 @@
     },
     "rsa | 2048 bits": {
       "count": 290,
-      "pct": 62.63
+      "pct": 62.77
     },
     "rsa | 3072 bits": {
       "count": 8,
       "pct": 1.73
     },
     "rsa | 4096 bits": {
-      "count": 60,
-      "pct": 12.96
+      "count": 59,
+      "pct": 12.77
     },
     "xdh (X25519) | 256 bits": {
       "count": 3,
@@ -1431,8 +1431,8 @@
   "overview": {
     "artifact_kinds": {
       "jwk_public_key": {
-        "count": 288,
-        "pct": 62.2
+        "count": 287,
+        "pct": 62.12
       },
       "pem_public_key": {
         "count": 5,
@@ -1440,13 +1440,13 @@
       },
       "x509_certificate": {
         "count": 170,
-        "pct": 36.72
+        "pct": 36.8
       }
     },
     "configured_endpoints": 96,
     "populated_endpoints": 96,
-    "total_artifacts": 463,
-    "unique_spki_keys": 460,
+    "total_artifacts": 462,
+    "unique_spki_keys": 459,
     "vendors_count": 75
   }
 }
