@@ -1,3 +1,4 @@
 timestamp,endpoints,total_artifacts,unique_spki_keys,certificates,jwk_keys,pem_public_keys,rsa_count,rsa_pct,ecc_count,ecc_pct,eddsa_count,eddsa_pct,xdh_count,xdh_pct,pqm_count,pqm_pct,rsa_2048,rsa_3072,rsa_4096,ecc_256,ecc_384,ecc_521,ed25519,cert_validity_median_days,leaf_validity_median_days,ca_validity_median_days,stats_sha256
 2026-12-06T02:03:21Z,96,463,460,170,288,5,363,78.4,87,18.79,8,1.73,5,1.08,0,0.0,290,8,60,61,22,4,6,2192.0,730.0,2192.0,b9932226262d6bb4e5e6ef16d7bbb628864bf29ef883d1ef679b7fccceca6fe1
 2026-12-06T02:03:36Z,96,464,461,170,289,5,364,78.45,87,18.75,8,1.72,5,1.08,0,0.0,291,8,60,61,22,4,6,2192.0,730.0,2192.0,f47d6b2b54fddf4f888158c008f29459d5cb9d0c4358c4b46b5cbe98aa429e64
+2026-12-06T02:22:18Z,96,463,460,170,288,5,363,78.4,87,18.79,8,1.73,5,1.08,0,0.0,290,8,60,61,22,4,6,2192.0,730.0,2192.0,b9932226262d6bb4e5e6ef16d7bbb628864bf29ef883d1ef679b7fccceca6fe1
