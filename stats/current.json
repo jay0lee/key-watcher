@@ -2,9 +2,9 @@
   "by_sector": {
     "commercial": {
       "certificate_validity_days": {
-        "count": 70,
+        "count": 69,
         "max_days": 10911.0,
-        "mean_days": 4127.1,
+        "mean_days": 4160.45,
         "median_days": 3650.0,
         "min_days": 360.0,
         "p10_days": 365.0,
@@ -12,7 +12,7 @@
         "p75_days": 7305.0,
         "p90_days": 9198.13
       },
-      "certificates": 70,
+      "certificates": 69,
       "configured_endpoints": 70,
       "key_families": {
         "ecc": {
@@ -643,13 +643,13 @@
       "certificates": 0,
       "endpoints": 1,
       "key_families": {
-        "rsa": 2
+        "rsa": 3
       },
       "median_cert_validity_days": null,
       "top_key_sizes": [
         "rsa | 2048 bits"
       ],
-      "total_artifacts": 2
+      "total_artifacts": 3
     },
     "ID.me": {
       "certificates": 3,
@@ -727,16 +727,16 @@
       "total_artifacts": 2
     },
     "Microsoft": {
-      "certificates": 8,
+      "certificates": 7,
       "endpoints": 1,
       "key_families": {
-        "rsa": 8
+        "rsa": 7
       },
       "median_cert_validity_days": 1826.0,
       "top_key_sizes": [
         "rsa | 2048 bits"
       ],
-      "total_artifacts": 8
+      "total_artifacts": 7
     },
     "Mistral AI": {
       "certificates": 0,
@@ -1188,7 +1188,7 @@
   "certificates": {
     "issuer_breakdown": {
       "ca_issued": 94,
-      "self_signed": 77
+      "self_signed": 76
     },
     "not_after_by_year": {
       "2019": 1,
@@ -1198,7 +1198,7 @@
       "2028": 14,
       "2029": 22,
       "2030": 5,
-      "2031": 28,
+      "2031": 27,
       "2032": 2,
       "2033": 3,
       "2034": 5,
@@ -1230,51 +1230,51 @@
       "2023": 15,
       "2024": 7,
       "2025": 39,
-      "2026": 36
+      "2026": 35
     },
     "role_breakdown": {
       "ca": 120,
       "leaf": 23,
-      "unspecified": 28
+      "unspecified": 27
     },
     "signature_algorithms": {
       "ecdsa-with-SHA256": {
         "count": 2,
-        "pct": 1.17
+        "pct": 1.18
       },
       "ecdsa-with-SHA384": {
         "count": 19,
-        "pct": 11.11
+        "pct": 11.18
       },
       "rsassaPss": {
         "count": 1,
-        "pct": 0.58
+        "pct": 0.59
       },
       "sha1WithRSAEncryption": {
         "count": 9,
-        "pct": 5.26
+        "pct": 5.29
       },
       "sha256WithRSAEncryption": {
-        "count": 92,
-        "pct": 53.8
+        "count": 91,
+        "pct": 53.53
       },
       "sha384WithRSAEncryption": {
         "count": 48,
-        "pct": 28.07
+        "pct": 28.24
       }
     },
-    "total_certificates": 171,
+    "total_certificates": 170,
     "validity_windows": {
       "all_certificates": {
-        "count": 171,
+        "count": 170,
         "max_days": 32872.0,
-        "mean_days": 3388.15,
+        "mean_days": 3397.34,
         "median_days": 2192.0,
         "min_days": 181.0,
         "p10_days": 365.0,
-        "p25_days": 1460.74,
-        "p75_days": 3652.5,
-        "p90_days": 8760.0
+        "p25_days": 1278.62,
+        "p75_days": 3652.75,
+        "p90_days": 8777.3
       },
       "ca_certificates": {
         "count": 120,
@@ -1290,11 +1290,11 @@
       "duration_buckets": {
         "1 - 3 years": {
           "count": 19,
-          "pct": 11.11
+          "pct": 11.18
         },
         "3 - 7 years": {
-          "count": 64,
-          "pct": 37.43
+          "count": 63,
+          "pct": 37.06
         },
         "31 - 90 days": {
           "count": 0,
@@ -1302,11 +1302,11 @@
         },
         "7 - 15 years": {
           "count": 36,
-          "pct": 21.05
+          "pct": 21.18
         },
         "91 - 365 days (<= 1 yr)": {
           "count": 21,
-          "pct": 12.28
+          "pct": 12.35
         },
         "<= 30 days": {
           "count": 0,
@@ -1314,7 +1314,7 @@
         },
         "> 15 years": {
           "count": 31,
-          "pct": 18.13
+          "pct": 18.24
         }
       },
       "leaf_certificates": {
@@ -1333,7 +1333,7 @@
   "jwk_algorithms": {
     "ES256": {
       "count": 36,
-      "pct": 14.81
+      "pct": 14.75
     },
     "ES256K": {
       "count": 1,
@@ -1345,11 +1345,11 @@
     },
     "PS256": {
       "count": 7,
-      "pct": 2.88
+      "pct": 2.87
     },
     "RS256": {
-      "count": 111,
-      "pct": 45.68
+      "count": 112,
+      "pct": 45.9
     },
     "RS384": {
       "count": 1,
@@ -1357,7 +1357,7 @@
     },
     "RS512": {
       "count": 86,
-      "pct": 35.39
+      "pct": 35.25
     }
   },
   "key_families": {
@@ -1431,16 +1431,16 @@
   "overview": {
     "artifact_kinds": {
       "jwk_public_key": {
-        "count": 289,
-        "pct": 62.15
+        "count": 290,
+        "pct": 62.37
       },
       "pem_public_key": {
         "count": 5,
         "pct": 1.08
       },
       "x509_certificate": {
-        "count": 171,
-        "pct": 36.77
+        "count": 170,
+        "pct": 36.56
       }
     },
     "configured_endpoints": 96,
