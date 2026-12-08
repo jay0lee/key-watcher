@@ -4,7 +4,7 @@ on:
   schedule:
     # Run hourly at minute 39 — the midpoint of the 43-minute arc between :17
     # and :00 (22m after :17, 21m before :00) and off all :00/:15/:30/:45 & */5 spikes
-    - cron: "39 2,6,10,14,18,22 * * *"
+    - cron: "39 * * * *"
   workflow_dispatch:
   push:
     branches:
