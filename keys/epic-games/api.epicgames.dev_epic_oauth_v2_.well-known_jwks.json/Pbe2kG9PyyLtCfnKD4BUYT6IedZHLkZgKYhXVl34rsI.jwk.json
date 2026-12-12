@@ -1,0 +1,14 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-12T08:24:54Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://api.epicgames.dev/epic/oauth/v2/.well-known/jwks.json",
+    "spki_sha256": "c886cf544e42cac1812769b2627d078d97604338275350c775746b42400c7f4a"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "Pbe2kG9PyyLtCfnKD4BUYT6IedZHLkZgKYhXVl34rsI",
+  "kty": "RSA",
+  "n": "pDdnndMHJ-6IxenHouN82dGXfeMwFAWNhU8bXyvg_LTRcgqmqHJLVXuxqJzjUOY1ny2WWU0f7ofY0gba0iMQGXfbDmBrE3pjt5219AxsOwMIdZCc7rGfHaxWQIVlCsNlfh0WaYN1mvDubU5DYlk5Daw2fxtp6gdGSDcdnW9M90AYiNcB-vk6qeloYfJhQ3vqT_21YzHtJCN6ssfewK6RXBLR4HpH980MjghRSAlaE_kY-bhy7-6G1qZ2tZ8VtKD5dIvKfkSwmZolt9O_O5C7llbTJZYXd4HzxYz0dXn8tVJKYeIVyl0PKO6j0u5QZi9WgMhNEcFzL4KbyylUDKKHzQ"
+}

@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-12T08:24:54Z",
+    "key_size": "4096 bits",
+    "key_type": "rsa",
+    "source_url": "https://auth.agentconnect.gouv.fr/api/v2/jwks",
+    "spki_sha256": "92289eb6d3583b3d1c79d87ef73bf338daa875e2fec47297046e5005d2d44c33"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "ueI6ZyZetJLFucDcSJtDmC56cz5YgymfjvbDm-9fCWg",
+  "kty": "RSA",
+  "n": "4j6RXOveS7ourQXTVpKyeQ1SNfWJHekofIQVmj0f7R3PGhsMHj0XzGSl9uK2of6-CtEuAmIvkrtFhzPZ4iI4w18VWduI3m_rYmkHNsADwCwIyvI51D5xer6jKOElU06AKmf6B90kF1XatFjOropjN_NYJe9ylrK8YefsCGF9ZDsgKqlkrNRv5KUyDhLYyjZRnq3YR-_y7aMSSRkzJ4Fh8UKGuniVAVuy5oZqzDc29KhIBo2fePXpfSO2HgsFPbNtWQvd80z0NMm-o5sqhYLWwc6CuqRPzNloZzar9Sh1o8R2IF8MAE1XhuM0XXbqcG6hAX2Xk93L4drDeHcxWOdW731lbsK4kGRsfZAcef6y2NU2s11IwU-9FudI-ZBqkjC1Bx-Hs_ifmFFGrvxKJJHoerVsfdqySrO2lyRD7Zis5K0c8c977EcNa14Bn2zjpmelHQPP7sHg7yi5NlNjOB4znSxQzk7gXkw_dlducWgWbWeBVA06DGZIT9Q8r7QrmiiSdfZppNkpitUhi2p8qVM9GC5WYrSCGP_QmmIOOOg5jWRcWN75nm107GmdqsEhh9CtN-ReMdXcHVLqxsgTIF70h-DD4k78LnXdr1bWfk7Gk51-PGxob8OzXVHK9m68-iH3wJVKpFgh5eKnNbV8R_G4Yq9Q8cTrRTGoK5OSqYuiwdE",
+  "use": "sig"
+}
