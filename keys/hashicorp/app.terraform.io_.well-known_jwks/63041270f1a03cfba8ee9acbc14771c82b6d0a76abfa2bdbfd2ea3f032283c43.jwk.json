@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-15T17:00:39Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://app.terraform.io/.well-known/jwks",
+    "spki_sha256": "38e0f6a59b20e4ed03bd397541035702666da3b14178749019c9a4323dffa4b6"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "63041270f1a03cfba8ee9acbc14771c82b6d0a76abfa2bdbfd2ea3f032283c43",
+  "kty": "RSA",
+  "n": "z2EpNh8q71X5b11v-xwSWh0GrNTIOTHbmIihZVWHt0KjkL1QihvkUti2ULWNmwYiXBm3TEb3BRASB5_S93wbtyOKMDReMz9qB3cjBwcYHpdcXV-0s296tNsHz1rEps7KB6cVcpg9WIaWsjiH-1BN-Q34keIB1jUh0OBa5b4lEifl5MdLTCpgjyNTVdo63rDoaMlvAGajM37J9MZ8X5YJjgpMPAmMRnr_DilQASOHjeIS7qgOWKVpoARyXYjiW19M7ivQ2s2mYlOtHg17WCEOk-DWw_WtereDDp1ade7PcWrYM2l84xwSSoZFpqgRmNJaNwRPlXbWmepP7hjYuvm7gQ",
+  "use": "sig"
+}
