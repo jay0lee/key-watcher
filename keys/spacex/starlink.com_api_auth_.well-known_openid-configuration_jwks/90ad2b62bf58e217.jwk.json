@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-17T07:43:55Z",
+    "key_size": "384 bits (curve: secp384r1 / P-384)",
+    "key_type": "ecc",
+    "source_url": "https://starlink.com/api/auth/.well-known/openid-configuration/jwks",
+    "spki_sha256": "5a6cef6d490d256e83c074ae6b4526bb4ed6a914238de1080fe954fdd5718cd4"
+  },
+  "alg": "ES384",
+  "crv": "P-384",
+  "kty": "EC",
+  "use": "sig",
+  "x": "0zKNPTA-D93yPozqkbabBRpzZqHZWR3I-L9rHicnUMlVFstcO7sCvFnmVOrBT18w",
+  "y": "MrScwNEBBxrAburVdjdLmEp3CTqE_Pl5M3q_BfbFDyG-ciwvcmxjSOvDWusATaE5"
+}
