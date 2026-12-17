@@ -85,66 +85,66 @@
       "configured_endpoints": 12,
       "key_families": {
         "ecc": {
-          "count": 18,
-          "pct": 40.0
+          "count": 17,
+          "pct": 39.53
         },
         "eddsa": {
           "count": 4,
-          "pct": 8.89
+          "pct": 9.3
         },
         "rsa": {
-          "count": 19,
-          "pct": 42.22
+          "count": 18,
+          "pct": 41.86
         },
         "xdh": {
           "count": 4,
-          "pct": 8.89
+          "pct": 9.3
         }
       },
       "key_type_and_size": {
         "ecc | 256 bits (curve: secp256r1 / P-256)": {
-          "count": 10,
-          "pct": 22.22
+          "count": 9,
+          "pct": 20.93
         },
         "ecc | 384 bits (curve: secp384r1 / P-384)": {
           "count": 4,
-          "pct": 8.89
+          "pct": 9.3
         },
         "ecc | 521 bits (curve: secp521r1 / P-521)": {
           "count": 4,
-          "pct": 8.89
+          "pct": 9.3
         },
         "eddsa (Ed25519) | 256 bits": {
           "count": 2,
-          "pct": 4.44
+          "pct": 4.65
         },
         "eddsa (Ed448) | 456 bits": {
           "count": 2,
-          "pct": 4.44
+          "pct": 4.65
         },
         "rsa | 2048 bits": {
           "count": 7,
-          "pct": 15.56
+          "pct": 16.28
         },
         "rsa | 3072 bits": {
           "count": 7,
-          "pct": 15.56
+          "pct": 16.28
         },
         "rsa | 4096 bits": {
-          "count": 5,
-          "pct": 11.11
+          "count": 4,
+          "pct": 9.3
         },
         "xdh (X25519) | 256 bits": {
           "count": 2,
-          "pct": 4.44
+          "pct": 4.65
         },
         "xdh (X448) | 448 bits": {
           "count": 2,
-          "pct": 4.44
+          "pct": 4.65
         }
       },
       "label": "International Gov & Research",
-      "total_artifacts": 45
+      "total_artifacts": 43
     },
     "us_gov": {
       "certificate_validity_days": {
@@ -551,15 +551,15 @@
       "certificates": 0,
       "endpoints": 1,
       "key_families": {
-        "ecc": 2,
-        "rsa": 2
+        "ecc": 1,
+        "rsa": 1
       },
       "median_cert_validity_days": null,
       "top_key_sizes": [
-        "rsa | 4096 bits",
-        "ecc | 256 bits (curve: secp256r1 / P-256)"
+        "ecc | 256 bits (curve: secp256r1 / P-256)",
+        "rsa | 4096 bits"
       ],
-      "total_artifacts": 4
+      "total_artifacts": 2
     },
     "GitHub": {
       "certificates": 4,
@@ -1334,8 +1334,8 @@
   },
   "jwk_algorithms": {
     "ES256": {
-      "count": 37,
-      "pct": 15.1
+      "count": 36,
+      "pct": 14.81
     },
     "ES256K": {
       "count": 1,
@@ -1351,11 +1351,11 @@
     },
     "PS256": {
       "count": 7,
-      "pct": 2.86
+      "pct": 2.88
     },
     "RS256": {
-      "count": 111,
-      "pct": 45.31
+      "count": 110,
+      "pct": 45.27
     },
     "RS384": {
       "count": 1,
@@ -1363,21 +1363,21 @@
     },
     "RS512": {
       "count": 86,
-      "pct": 35.1
+      "pct": 35.39
     }
   },
   "key_families": {
     "ecc": {
-      "count": 89,
-      "pct": 19.02
+      "count": 88,
+      "pct": 18.88
     },
     "eddsa": {
       "count": 9,
-      "pct": 1.92
+      "pct": 1.93
     },
     "rsa": {
-      "count": 365,
-      "pct": 77.99
+      "count": 364,
+      "pct": 78.11
     },
     "xdh": {
       "count": 5,
@@ -1390,16 +1390,16 @@
       "pct": 0.21
     },
     "ecc | 256 bits (curve: secp256r1 / P-256)": {
-      "count": 61,
-      "pct": 13.03
+      "count": 60,
+      "pct": 12.88
     },
     "ecc | 384 bits (curve: secp384r1 / P-384)": {
       "count": 23,
-      "pct": 4.91
+      "pct": 4.94
     },
     "ecc | 521 bits (curve: secp521r1 / P-521)": {
       "count": 4,
-      "pct": 0.85
+      "pct": 0.86
     },
     "eddsa (Ed25519) | 256 bits": {
       "count": 7,
@@ -1415,15 +1415,15 @@
     },
     "rsa | 2048 bits": {
       "count": 292,
-      "pct": 62.39
+      "pct": 62.66
     },
     "rsa | 3072 bits": {
       "count": 8,
-      "pct": 1.71
+      "pct": 1.72
     },
     "rsa | 4096 bits": {
-      "count": 60,
-      "pct": 12.82
+      "count": 59,
+      "pct": 12.66
     },
     "xdh (X25519) | 256 bits": {
       "count": 3,
@@ -1437,8 +1437,8 @@
   "overview": {
     "artifact_kinds": {
       "jwk_public_key": {
-        "count": 291,
-        "pct": 62.18
+        "count": 289,
+        "pct": 62.02
       },
       "pem_public_key": {
         "count": 5,
@@ -1446,13 +1446,13 @@
       },
       "x509_certificate": {
         "count": 172,
-        "pct": 36.75
+        "pct": 36.91
       }
     },
     "configured_endpoints": 96,
     "populated_endpoints": 96,
-    "total_artifacts": 468,
-    "unique_spki_keys": 465,
+    "total_artifacts": 466,
+    "unique_spki_keys": 463,
     "vendors_count": 75
   }
 }
