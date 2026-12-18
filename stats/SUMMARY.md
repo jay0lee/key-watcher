@@ -5,9 +5,9 @@ Compiled automatically from all tracked public keys, JWKS endpoints, and X.509 c
 ## Overview
 
 - **Watched Endpoints**: 96 / 96 across **75 vendors/agencies**
-- **Total Key & Certificate Files**: 467 (**464** unique cryptographic public keys by SPKI SHA-256)
-  - X.509 Certificates (`*.crt.pem`): **172** (36.83%)
-  - Bare JWK Public Keys (`*.jwk.json`): **290** (62.1%)
+- **Total Key & Certificate Files**: 468 (**465** unique cryptographic public keys by SPKI SHA-256)
+  - X.509 Certificates (`*.crt.pem`): **172** (36.75%)
+  - Bare JWK Public Keys (`*.jwk.json`): **291** (62.18%)
   - Bare PEM Public Keys (`*.pub.pem`): **5** (1.07%)
 
 ## Longitudinal Trends Over Time
@@ -40,30 +40,31 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | `2026-12-17T15:20:51Z` | 468 | 172 | 365 (77.99%) | 89 (19.02%) | 9 (1.92%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 60 | 62 | 23 | 730.0d | 2192.0d |
 | `2026-12-17T19:55:57Z` | 466 | 172 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 59 | 61 | 23 | 730.0d | 2192.0d |
 | `2026-12-18T05:51:37Z` | 467 | 172 | 365 (78.16%) | 88 (18.84%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 60 | 61 | 23 | 730.0d | 2192.0d |
+| `2026-12-18T13:17:04Z` | 468 | 172 | 366 (78.21%) | 88 (18.8%) | 9 (1.92%) | 5 (1.07%) | 0 (0.0%) | 293 | 8 | 60 | 61 | 23 | 730.0d | 2192.0d |
 
-> **Latest Delta (`2026-12-17T19:55:57Z` -> `2026-12-18T05:51:37Z`)**: Total artifacts: **+1**, RSA keys: **+1**, RSA-4096: **+1**
+> **Latest Delta (`2026-12-18T05:51:37Z` -> `2026-12-18T13:17:04Z`)**: Total artifacts: **+1**, RSA keys: **+1**, RSA-2048: **+1**
 
 ## Key Algorithm Families
 
 | Algorithm Family | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa` | 365 | 78.16% |
-| `ecc` | 88 | 18.84% |
-| `eddsa` | 9 | 1.93% |
+| `rsa` | 366 | 78.21% |
+| `ecc` | 88 | 18.8% |
+| `eddsa` | 9 | 1.92% |
 | `xdh` | 5 | 1.07% |
 
 ## Key Types, Bit Sizes & Curves
 
 | Key Type & Size / Curve | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa | 2048 bits` | 292 | 62.53% |
-| `ecc | 256 bits (curve: secp256r1 / P-256)` | 60 | 12.85% |
-| `rsa | 4096 bits` | 60 | 12.85% |
-| `ecc | 384 bits (curve: secp384r1 / P-384)` | 23 | 4.93% |
+| `rsa | 2048 bits` | 293 | 62.61% |
+| `ecc | 256 bits (curve: secp256r1 / P-256)` | 60 | 12.82% |
+| `rsa | 4096 bits` | 60 | 12.82% |
+| `ecc | 384 bits (curve: secp384r1 / P-384)` | 23 | 4.91% |
 | `rsa | 3072 bits` | 8 | 1.71% |
 | `eddsa (Ed25519) | 256 bits` | 7 | 1.5% |
 | `rsa | 1024 bits` | 5 | 1.07% |
-| `ecc | 521 bits (curve: secp521r1 / P-521)` | 4 | 0.86% |
+| `ecc | 521 bits (curve: secp521r1 / P-521)` | 4 | 0.85% |
 | `xdh (X25519) | 256 bits` | 3 | 0.64% |
 | `eddsa (Ed448) | 456 bits` | 2 | 0.43% |
 | `xdh (X448) | 448 bits` | 2 | 0.43% |
@@ -104,7 +105,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Sector | Endpoints | Total Keys/Certs | Certs | Top Key Types & Sizes | Median Cert Validity |
 | :--- | ---: | ---: | ---: | :--- | ---: |
-| **Commercial / Cloud / AI** | 70 | 323 | 71 | `rsa | 2048 bits` (223), `ecc | 256 bits (curve: secp256r1 / P-256)` (49), `rsa | 4096 bits` (28) | 3650.0 days |
+| **Commercial / Cloud / AI** | 70 | 324 | 71 | `rsa | 2048 bits` (224), `ecc | 256 bits (curve: secp256r1 / P-256)` (49), `rsa | 4096 bits` (28) | 3650.0 days |
 | **US Government (.gov)** | 11 | 29 | 22 | `rsa | 2048 bits` (16), `rsa | 4096 bits` (11), `ecc | 256 bits (curve: secp256r1 / P-256)` (1) | 3265.0 days |
 | **US Military / DoD (.mil)** | 3 | 72 | 72 | `rsa | 2048 bits` (46), `rsa | 4096 bits` (17), `ecc | 384 bits (curve: secp384r1 / P-384)` (8) | 2191.0 days |
 | **International Gov & Research** | 12 | 43 | 7 | `ecc | 256 bits (curve: secp256r1 / P-256)` (9), `rsa | 2048 bits` (7), `rsa | 3072 bits` (7) | 1096.49 days |
@@ -142,7 +143,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **GitHub** | 4 | 9 | 4 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 2190.0d |
 | **GitLab** | 1 | 3 | 0 | `rsa | 2048 bits`, `rsa | 4096 bits` | — |
 | **Globus (DOE / NSF)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
-| **Google** | 7 | 39 | 29 | `rsa | 2048 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)`, `rsa | 4096 bits` | 8760.0d |
+| **Google** | 7 | 40 | 29 | `rsa | 2048 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)`, `rsa | 4096 bits` | 8760.0d |
 | **HashiCorp** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Hugging Face** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **IBM Cloud** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
