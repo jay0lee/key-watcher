@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-21T06:13:26Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://cloudflare.cloudflareaccess.com/cdn-cgi/access/certs",
+    "spki_sha256": "50d0574d1802a2d164a06605c0ad5e7f4618d58a97700c6099073ef02f419a0f"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "50d0574d1802a2d164a06605c0ad5e7f4618d58a97700c6099073ef02f419a0f",
+  "kty": "RSA",
+  "n": "3VKCBS_70Pt9TjYiZ1M9tl8ONwo6DauPJDX2ufGvJk9FB2UjAmSRydvkj-KaQGAvizsN-arBILakdFzxGxv2GSuEJ8Ic_TxL-IBhdf2fdMUxD3OcCez5mKAm8d91KYjjwa2YY1mBFY_8qmI6qlszALVFWBzblHYI9JEj4an2WmgLwRkLfgyfODCv_BL0-x0iW-vUMA7CZKepKHsk2Cd-R76WQhA2-xejF2i9pmmL0bEYhoW8koT70bPwGecY1wVnIk_HKmGJxkvntw6CE_BnuCLRXvxWRqow-CtU9ecmV_p3eXyUQTq0VESawHUpMKbBrWvE30aE4_wSVDt7TmQagQ",
+  "use": "sig"
+}
