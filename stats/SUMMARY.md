@@ -16,7 +16,6 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Snapshot (UTC) | Total | Certs | RSA | ECC | EdDSA | XDH | PQM | RSA-2048 | RSA-3072 | RSA-4096 | ECC-256 | ECC-384 | Leaf Med. Validity | CA Med. Validity |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `2026-12-14T11:31:17Z` | 469 | 172 | 367 (78.25%) | 88 (18.76%) | 9 (1.92%) | 5 (1.07%) | 0 (0.0%) | 293 | 8 | 61 | 62 | 22 | 730.0d | 2192.0d |
 | `2026-12-14T23:18:42Z` | 468 | 172 | 366 (78.21%) | 88 (18.8%) | 9 (1.92%) | 5 (1.07%) | 0 (0.0%) | 293 | 8 | 60 | 62 | 22 | 730.0d | 2192.0d |
 | `2026-12-15T17:00:39Z` | 469 | 172 | 367 (78.25%) | 88 (18.76%) | 9 (1.92%) | 5 (1.07%) | 0 (0.0%) | 293 | 8 | 61 | 62 | 22 | 730.0d | 2192.0d |
 | `2026-12-16T19:06:35Z` | 468 | 172 | 366 (78.21%) | 88 (18.8%) | 9 (1.92%) | 5 (1.07%) | 0 (0.0%) | 293 | 8 | 60 | 62 | 22 | 730.0d | 2192.0d |
@@ -41,8 +40,9 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | `2026-12-21T23:13:57Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 291 | 8 | 60 | 61 | 23 | 730.0d | 2192.0d |
 | `2026-12-22T04:08:50Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 290 | 8 | 61 | 61 | 23 | 730.0d | 2192.0d |
 | `2026-12-22T12:01:41Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 291 | 8 | 60 | 61 | 23 | 730.0d | 2192.0d |
+| `2026-12-22T19:36:41Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 290 | 8 | 61 | 61 | 23 | 730.0d | 2192.0d |
 
-> **Latest Delta (`2026-12-22T04:08:50Z` -> `2026-12-22T12:01:41Z`)**: RSA-2048: **+1**, RSA-4096: **-1**
+> **Latest Delta (`2026-12-22T12:01:41Z` -> `2026-12-22T19:36:41Z`)**: RSA-2048: **-1**, RSA-4096: **+1**
 
 ## Key Algorithm Families
 
@@ -57,9 +57,9 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Key Type & Size / Curve | Count | Share (%) |
 | :--- | ---: | ---: |
-| `rsa | 2048 bits` | 291 | 62.45% |
+| `rsa | 2048 bits` | 290 | 62.23% |
+| `rsa | 4096 bits` | 61 | 13.09% |
 | `ecc | 256 bits (curve: secp256r1 / P-256)` | 60 | 12.88% |
-| `rsa | 4096 bits` | 60 | 12.88% |
 | `ecc | 384 bits (curve: secp384r1 / P-384)` | 23 | 4.94% |
 | `rsa | 3072 bits` | 8 | 1.72% |
 | `eddsa (Ed25519) | 256 bits` | 7 | 1.5% |
@@ -105,7 +105,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Sector | Endpoints | Total Keys/Certs | Certs | Top Key Types & Sizes | Median Cert Validity |
 | :--- | ---: | ---: | ---: | :--- | ---: |
-| **Commercial / Cloud / AI** | 70 | 321 | 69 | `rsa | 2048 bits` (222), `ecc | 256 bits (curve: secp256r1 / P-256)` (49), `rsa | 4096 bits` (27) | 3650.0 days |
+| **Commercial / Cloud / AI** | 70 | 321 | 69 | `rsa | 2048 bits` (221), `ecc | 256 bits (curve: secp256r1 / P-256)` (49), `rsa | 4096 bits` (28) | 3650.0 days |
 | **US Government (.gov)** | 11 | 30 | 23 | `rsa | 2048 bits` (16), `rsa | 4096 bits` (12), `ecc | 256 bits (curve: secp256r1 / P-256)` (1) | 3339.04 days |
 | **US Military / DoD (.mil)** | 3 | 72 | 72 | `rsa | 2048 bits` (46), `rsa | 4096 bits` (17), `ecc | 384 bits (curve: secp384r1 / P-384)` (8) | 2191.0 days |
 | **International Gov & Research** | 12 | 43 | 7 | `ecc | 256 bits (curve: secp256r1 / P-256)` (9), `rsa | 2048 bits` (7), `rsa | 3072 bits` (7) | 1096.49 days |
@@ -124,7 +124,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **Brazilian Government (GOV.BR)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Buildkite** | 1 | 1 | 1 | `rsa | 2048 bits` | 730.0d |
 | **CERN** | 1 | 1 | 1 | `rsa | 2048 bits` | 3653.0d |
-| **Chainguard** | 1 | 2 | 0 | `rsa | 4096 bits` | — |
+| **Chainguard** | 1 | 3 | 0 | `rsa | 4096 bits` | — |
 | **CircleCI** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Cisco** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
 | **Cloudflare** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
@@ -143,7 +143,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **GitHub** | 4 | 9 | 4 | `rsa | 2048 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | 2190.0d |
 | **GitLab** | 1 | 3 | 0 | `rsa | 2048 bits`, `rsa | 4096 bits` | — |
 | **Globus (DOE / NSF)** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
-| **Google** | 7 | 40 | 29 | `rsa | 2048 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)`, `rsa | 4096 bits` | 8760.0d |
+| **Google** | 7 | 39 | 29 | `rsa | 2048 bits`, `ecc | 384 bits (curve: secp384r1 / P-384)`, `rsa | 4096 bits` | 8760.0d |
 | **HashiCorp** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **Hugging Face** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **IBM Cloud** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
