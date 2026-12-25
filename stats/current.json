@@ -54,12 +54,12 @@
           "pct": 1.56
         },
         "rsa | 2048 bits": {
-          "count": 221,
-          "pct": 68.85
+          "count": 222,
+          "pct": 69.16
         },
         "rsa | 4096 bits": {
-          "count": 28,
-          "pct": 8.72
+          "count": 27,
+          "pct": 8.41
         },
         "xdh (X25519) | 256 bits": {
           "count": 1,
@@ -362,13 +362,13 @@
       "certificates": 0,
       "endpoints": 1,
       "key_families": {
-        "rsa": 3
+        "rsa": 2
       },
       "median_cert_validity_days": null,
       "top_key_sizes": [
         "rsa | 4096 bits"
       ],
-      "total_artifacts": 3
+      "total_artifacts": 2
     },
     "CircleCI": {
       "certificates": 0,
@@ -1165,14 +1165,15 @@
       "endpoints": 1,
       "key_families": {
         "ecc": 2,
-        "rsa": 4
+        "rsa": 5
       },
       "median_cert_validity_days": null,
       "top_key_sizes": [
         "rsa | 1024 bits",
-        "ecc | 256 bits (curve: secp256r1 / P-256)"
+        "ecc | 256 bits (curve: secp256r1 / P-256)",
+        "rsa | 2048 bits"
       ],
-      "total_artifacts": 6
+      "total_artifacts": 7
     },
     "Zoom": {
       "certificates": 0,
@@ -1414,16 +1415,16 @@
       "pct": 1.07
     },
     "rsa | 2048 bits": {
-      "count": 290,
-      "pct": 62.23
+      "count": 291,
+      "pct": 62.45
     },
     "rsa | 3072 bits": {
       "count": 8,
       "pct": 1.72
     },
     "rsa | 4096 bits": {
-      "count": 61,
-      "pct": 13.09
+      "count": 60,
+      "pct": 12.88
     },
     "xdh (X25519) | 256 bits": {
       "count": 3,
