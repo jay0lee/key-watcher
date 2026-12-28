@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-28T12:21:24Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://accounts.spotify.com/oidc/certs/v1",
+    "spki_sha256": "6613d9470e81eac1a044f0559ed2b9ae3ee2c25e796ab1f6ea8a34a920be4f60"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "sig-1798441375",
+  "kty": "RSA",
+  "n": "prid6idqBofQCDQvUy_29LMGo7-FE70_9sC2Qa-WykUQEksOzC7em3x0ZzF12xI--MSY639Wne1hMNymyDgVwHMKNQ9UkkjUjOT7npRLyfe5JabqYvjAQyRAWMsZtZkZiDRTUSFVtyZEUQIlzHuBvFRIAfa2_UAowCmcoY-6RvdOQAbrvChxgJelvpJpbHALFOrR97lvcdCN5LSGwD2BUjvcLuwAfyEJN6fJgG8w_7kGOxxW7qZrFkmsbM1G-5FXP8Ly4dP8Oz9oo-P5HN7N4_hEcAJenPFRXCY2Lig8kwuWU7Feb_hHH4lyEwn4iYrUv-9eUw-PiQ5-urIO8nW3pQ",
+  "use": "sig"
+}
