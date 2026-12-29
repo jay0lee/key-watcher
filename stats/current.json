@@ -17,15 +17,15 @@
       "key_families": {
         "ecc": {
           "count": 61,
-          "pct": 18.94
+          "pct": 19.0
         },
         "eddsa": {
           "count": 5,
-          "pct": 1.55
+          "pct": 1.56
         },
         "rsa": {
-          "count": 255,
-          "pct": 79.19
+          "count": 254,
+          "pct": 79.13
         },
         "xdh": {
           "count": 1,
@@ -39,27 +39,27 @@
         },
         "ecc | 256 bits (curve: secp256r1 / P-256)": {
           "count": 49,
-          "pct": 15.22
+          "pct": 15.26
         },
         "ecc | 384 bits (curve: secp384r1 / P-384)": {
           "count": 11,
-          "pct": 3.42
+          "pct": 3.43
         },
         "eddsa (Ed25519) | 256 bits": {
           "count": 5,
-          "pct": 1.55
+          "pct": 1.56
         },
         "rsa | 1024 bits": {
           "count": 5,
-          "pct": 1.55
+          "pct": 1.56
         },
         "rsa | 2048 bits": {
           "count": 222,
-          "pct": 68.94
+          "pct": 69.16
         },
         "rsa | 4096 bits": {
-          "count": 28,
-          "pct": 8.7
+          "count": 27,
+          "pct": 8.41
         },
         "xdh (X25519) | 256 bits": {
           "count": 1,
@@ -67,7 +67,7 @@
         }
       },
       "label": "Commercial / Cloud / AI",
-      "total_artifacts": 322
+      "total_artifacts": 321
     },
     "intl_gov": {
       "certificate_validity_days": {
@@ -362,13 +362,13 @@
       "certificates": 0,
       "endpoints": 1,
       "key_families": {
-        "rsa": 3
+        "rsa": 2
       },
       "median_cert_validity_days": null,
       "top_key_sizes": [
         "rsa | 4096 bits"
       ],
-      "total_artifacts": 3
+      "total_artifacts": 2
     },
     "CircleCI": {
       "certificates": 0,
@@ -1336,7 +1336,7 @@
   "jwk_algorithms": {
     "ES256": {
       "count": 36,
-      "pct": 14.63
+      "pct": 14.69
     },
     "ES256K": {
       "count": 1,
@@ -1352,11 +1352,11 @@
     },
     "PS256": {
       "count": 7,
-      "pct": 2.85
+      "pct": 2.86
     },
     "RS256": {
-      "count": 113,
-      "pct": 45.93
+      "count": 112,
+      "pct": 45.71
     },
     "RS384": {
       "count": 1,
@@ -1364,21 +1364,21 @@
     },
     "RS512": {
       "count": 86,
-      "pct": 34.96
+      "pct": 35.1
     }
   },
   "key_families": {
     "ecc": {
       "count": 88,
-      "pct": 18.8
+      "pct": 18.84
     },
     "eddsa": {
       "count": 9,
-      "pct": 1.92
+      "pct": 1.93
     },
     "rsa": {
-      "count": 366,
-      "pct": 78.21
+      "count": 365,
+      "pct": 78.16
     },
     "xdh": {
       "count": 5,
@@ -1392,15 +1392,15 @@
     },
     "ecc | 256 bits (curve: secp256r1 / P-256)": {
       "count": 60,
-      "pct": 12.82
+      "pct": 12.85
     },
     "ecc | 384 bits (curve: secp384r1 / P-384)": {
       "count": 23,
-      "pct": 4.91
+      "pct": 4.93
     },
     "ecc | 521 bits (curve: secp521r1 / P-521)": {
       "count": 4,
-      "pct": 0.85
+      "pct": 0.86
     },
     "eddsa (Ed25519) | 256 bits": {
       "count": 7,
@@ -1416,15 +1416,15 @@
     },
     "rsa | 2048 bits": {
       "count": 292,
-      "pct": 62.39
+      "pct": 62.53
     },
     "rsa | 3072 bits": {
       "count": 8,
       "pct": 1.71
     },
     "rsa | 4096 bits": {
-      "count": 61,
-      "pct": 13.03
+      "count": 60,
+      "pct": 12.85
     },
     "xdh (X25519) | 256 bits": {
       "count": 3,
@@ -1438,8 +1438,8 @@
   "overview": {
     "artifact_kinds": {
       "jwk_public_key": {
-        "count": 292,
-        "pct": 62.39
+        "count": 291,
+        "pct": 62.31
       },
       "pem_public_key": {
         "count": 5,
@@ -1447,13 +1447,13 @@
       },
       "x509_certificate": {
         "count": 171,
-        "pct": 36.54
+        "pct": 36.62
       }
     },
     "configured_endpoints": 96,
     "populated_endpoints": 96,
-    "total_artifacts": 468,
-    "unique_spki_keys": 465,
+    "total_artifacts": 467,
+    "unique_spki_keys": 464,
     "vendors_count": 75
   }
 }
