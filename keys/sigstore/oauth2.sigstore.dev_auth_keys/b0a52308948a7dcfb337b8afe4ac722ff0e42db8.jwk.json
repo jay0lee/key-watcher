@@ -1,0 +1,15 @@
+{
+  "_key_watcher": {
+    "first_seen": "2026-12-31T07:14:35Z",
+    "key_size": "2048 bits",
+    "key_type": "rsa",
+    "source_url": "https://oauth2.sigstore.dev/auth/keys",
+    "spki_sha256": "25e828b23ddd6aa56194a627ac5f3b70db6e6c375ce098a2a75ac36c30d2bd3b"
+  },
+  "alg": "RS256",
+  "e": "AQAB",
+  "kid": "b0a52308948a7dcfb337b8afe4ac722ff0e42db8",
+  "kty": "RSA",
+  "n": "1A0lqzbpOYubkcVo3ZuXbjcok3SyzuIqradPA0x5uzerY1eAp3ayeDAEMzKhD1jwvzkgq434yIou1VeiMxhVW9xMVEj3n_lf-zyKBLhEchcWz_Jt5RNRJe78z2ZZhYnDQqoiNSqQzAIsKb-rpZ1q1UHpPTQnbQLt4z8zgQXTvmAd2JK4EaK_ja4PaT9v8Uj27s_heWY73RoWQqsGHN7ywGduSb_kwfkpNBm1EtTxzz8LxJX02oOvMJU7sqTd7449JOfBpNJjMdNOi4Hn7pQM4ntpxiQGQd8Es5e793YDsFr1sE_qK0zLi5iGjmYbKK3A-vnaMQf4Z4DzGGwOF6WaAQ",
+  "use": "sig"
+}
