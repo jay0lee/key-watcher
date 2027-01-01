@@ -6,8 +6,8 @@ Compiled automatically from all tracked public keys, JWKS endpoints, and X.509 c
 
 - **Watched Endpoints**: 96 / 96 across **75 vendors/agencies**
 - **Total Key & Certificate Files**: 467 (**464** unique cryptographic public keys by SPKI SHA-256)
-  - X.509 Certificates (`*.crt.pem`): **171** (36.62%)
-  - Bare JWK Public Keys (`*.jwk.json`): **291** (62.31%)
+  - X.509 Certificates (`*.crt.pem`): **170** (36.4%)
+  - Bare JWK Public Keys (`*.jwk.json`): **292** (62.53%)
   - Bare PEM Public Keys (`*.pub.pem`): **5** (1.07%)
 
 ## Longitudinal Trends Over Time
@@ -16,7 +16,6 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Snapshot (UTC) | Total | Certs | RSA | ECC | EdDSA | XDH | PQM | RSA-2048 | RSA-3072 | RSA-4096 | ECC-256 | ECC-384 | Leaf Med. Validity | CA Med. Validity |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `2026-12-21T23:13:57Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 291 | 8 | 60 | 61 | 23 | 730.0d | 2192.0d |
 | `2026-12-22T04:08:50Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 290 | 8 | 61 | 61 | 23 | 730.0d | 2192.0d |
 | `2026-12-22T12:01:41Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 291 | 8 | 60 | 61 | 23 | 730.0d | 2192.0d |
 | `2026-12-22T19:36:41Z` | 466 | 171 | 364 (78.11%) | 88 (18.88%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 290 | 8 | 61 | 61 | 23 | 730.0d | 2192.0d |
@@ -41,8 +40,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | `2026-12-31T07:14:35Z` | 467 | 171 | 366 (78.37%) | 87 (18.63%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 61 | 60 | 23 | 563.5d | 2192.0d |
 | `2026-12-31T15:41:51Z` | 466 | 171 | 365 (78.33%) | 87 (18.67%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 60 | 60 | 23 | 563.5d | 2192.0d |
 | `2026-12-31T22:09:00Z` | 467 | 171 | 366 (78.37%) | 87 (18.63%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 61 | 60 | 23 | 563.5d | 2192.0d |
-
-> **Latest Delta (`2026-12-31T15:41:51Z` -> `2026-12-31T22:09:00Z`)**: Total artifacts: **+1**, RSA keys: **+1**, RSA-4096: **+1**
+| `2027-01-01T03:10:50Z` | 467 | 170 | 366 (78.37%) | 87 (18.63%) | 9 (1.93%) | 5 (1.07%) | 0 (0.0%) | 292 | 8 | 61 | 60 | 23 | 563.5d | 2192.0d |
 
 ## Key Algorithm Families
 
@@ -74,7 +72,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 
 | Cohort | Certificates | Min (days) | P25 (days) | Median (days) | Mean (days) | P75 (days) | Max (days) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **All Certificates** | 171 | 181.0 | 1558.98 | **2192.0** | 3346.21 | 3652.5 | 32872.0 |
+| **All Certificates** | 170 | 181.0 | 1425.97 | **2192.0** | 3355.15 | 3652.75 | 32872.0 |
 | **Leaf / Signing (`Is CA: false`)** | 22 | 199.0 | 365.0 | **563.5** | 854.95 | 821.52 | 3650.0 |
 | **CA Certificates (`Is CA: true`)** | 120 | 181.0 | 2191.0 | **2192.0** | 3856.87 | 5000.0 | 10958.0 |
 
@@ -84,28 +82,28 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | :--- | ---: | ---: |
 | <= 30 days | 0 | 0.0% |
 | 31 - 90 days | 0 | 0.0% |
-| 91 - 365 days (<= 1 yr) | 21 | 12.28% |
-| 1 - 3 years | 18 | 10.53% |
-| 3 - 7 years | 66 | 38.6% |
-| 7 - 15 years | 36 | 21.05% |
-| > 15 years | 30 | 17.54% |
+| 91 - 365 days (<= 1 yr) | 21 | 12.35% |
+| 1 - 3 years | 18 | 10.59% |
+| 3 - 7 years | 65 | 38.24% |
+| 7 - 15 years | 36 | 21.18% |
+| > 15 years | 30 | 17.65% |
 
 ### X.509 Signature Algorithms
 
 | Signature Algorithm | Certificates | Share (%) |
 | :--- | ---: | ---: |
-| `sha256WithRSAEncryption` | 92 | 53.8% |
-| `sha384WithRSAEncryption` | 49 | 28.65% |
-| `ecdsa-with-SHA384` | 19 | 11.11% |
-| `sha1WithRSAEncryption` | 9 | 5.26% |
-| `ecdsa-with-SHA256` | 1 | 0.58% |
-| `rsassaPss` | 1 | 0.58% |
+| `sha256WithRSAEncryption` | 91 | 53.53% |
+| `sha384WithRSAEncryption` | 49 | 28.82% |
+| `ecdsa-with-SHA384` | 19 | 11.18% |
+| `sha1WithRSAEncryption` | 9 | 5.29% |
+| `ecdsa-with-SHA256` | 1 | 0.59% |
+| `rsassaPss` | 1 | 0.59% |
 
 ## Sector Comparison (Commercial vs US Gov/Mil vs International Gov)
 
 | Sector | Endpoints | Total Keys/Certs | Certs | Top Key Types & Sizes | Median Cert Validity |
 | :--- | ---: | ---: | ---: | :--- | ---: |
-| **Commercial / Cloud / AI** | 70 | 321 | 69 | `rsa | 2048 bits` (222), `ecc | 256 bits (curve: secp256r1 / P-256)` (48), `rsa | 4096 bits` (28) | 3650.0 days |
+| **Commercial / Cloud / AI** | 70 | 321 | 68 | `rsa | 2048 bits` (222), `ecc | 256 bits (curve: secp256r1 / P-256)` (48), `rsa | 4096 bits` (28) | 3650.0 days |
 | **US Government (.gov)** | 11 | 31 | 23 | `rsa | 2048 bits` (17), `rsa | 4096 bits` (12), `ecc | 256 bits (curve: secp256r1 / P-256)` (1) | 3339.04 days |
 | **US Military / DoD (.mil)** | 3 | 72 | 72 | `rsa | 2048 bits` (46), `rsa | 4096 bits` (17), `ecc | 384 bits (curve: secp384r1 / P-384)` (8) | 2191.0 days |
 | **International Gov & Research** | 12 | 43 | 7 | `ecc | 256 bits (curve: secp256r1 / P-256)` (9), `rsa | 2048 bits` (7), `rsa | 3072 bits` (7) | 1096.49 days |
@@ -153,7 +151,7 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **LINE** | 1 | 20 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
 | **LinkedIn** | 1 | 1 | 0 | `rsa | 4096 bits` | — |
 | **Meta** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
-| **Microsoft** | 1 | 9 | 9 | `rsa | 2048 bits` | 1826.0d |
+| **Microsoft** | 1 | 8 | 8 | `rsa | 2048 bits` | 1826.0d |
 | **Mistral AI** | 1 | 2 | 0 | `rsa | 4096 bits` | — |
 | **Mozilla** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
 | **NVIDIA** | 1 | 2 | 0 | `ecc | 256 bits (curve: secp256r1 / P-256)`, `rsa | 2048 bits` | — |
@@ -187,5 +185,5 @@ Each row records a snapshot whenever any watched endpoint adds or modifies keys/
 | **US NIH** | 1 | 1 | 1 | `rsa | 2048 bits` | 1825.0d |
 | **Vercel** | 1 | 2 | 0 | `rsa | 2048 bits` | — |
 | **Xero** | 1 | 1 | 1 | `rsa | 2048 bits` | 852.02d |
-| **Yahoo** | 1 | 6 | 0 | `rsa | 1024 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)` | — |
+| **Yahoo** | 1 | 7 | 0 | `rsa | 1024 bits`, `ecc | 256 bits (curve: secp256r1 / P-256)`, `rsa | 2048 bits` | — |
 | **Zoom** | 1 | 1 | 0 | `rsa | 2048 bits` | — |
